@@ -1,3 +1,9 @@
+netsh winsock reset
+netsh int ip reset
+ipconfig /release
+ipconfig /renew
+ipconfig /flushdns
+
 rem this disables both now
 
 rem disable wifi
