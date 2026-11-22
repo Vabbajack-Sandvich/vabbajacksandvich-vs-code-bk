@@ -9,7 +9,7 @@ rem D:\xfer\music-bk\2
 rem using robocopy
 rem it doesnt like slashes at the ends
 rem cd C:\zonide\non-zip\music-bk\2
-chdir C:\z-x2
+cd C:\z-x2
 rem chdir /D D:
 rem cd D:\music-bk\2
 rem /XO is only modified files
