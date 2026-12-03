@@ -110,4 +110,12 @@ Public Class Form1
         Clipboard.Clear()
         Clipboard.SetText(txtSelectedWindow.Text)
     End Sub
+
+    Private Sub txtSelectedWindow_TextChanged(sender As Object, e As EventArgs) Handles txtSelectedWindow.TextChanged
+
+    End Sub
+
+    Private Sub txtSelectedWindow_KeyUp(sender As Object, e As KeyEventArgs) Handles txtSelectedWindow.KeyUp
+        'MsgBox("keycode - " & e.KeyCode & zR & "keydata - " & e.KeyData & zR & "keyvalue - " & e.KeyValue)
+    End Sub
 End Class

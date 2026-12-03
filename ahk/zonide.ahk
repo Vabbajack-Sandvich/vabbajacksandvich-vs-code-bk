@@ -8787,6 +8787,33 @@ return
 
 ;=====================================================================
 
+;=====================================================================
+;2026-12-03-10-21-17-AM
+;adding this:
+;rebinds alt gr key to be right mouse click
+;To rebind AltGr in AutoHotkey, use <^>!
+;as the hotkey modifier prefix, since Windows
+;treats AltGr as LCtrl + RAlt under the hood
+;<^>!
+;not working for some reason
+;$<^>!::RButton
+;works but sends right mouse click
+;$RAlt::RButton
+;appskey should be the keyboard right click menu button
+;Send "{AppsKey}"
+;this works
+;In AutoHotkey, AppsKey is the built-in key name for the Windows Application (context menu) key, and its Windows virtual-key code is 0x5D (written as VK5D in AutoHotkey syntax)
+;0x5d
+;vk5d
+;93 decimal
+;this is also shift f10
+
+$RAlt::
+{
+Send "{AppsKey}"
+return
+}
+
 ;------------------------------------------
 #SuspendExempt False
 ;------------------------------------------

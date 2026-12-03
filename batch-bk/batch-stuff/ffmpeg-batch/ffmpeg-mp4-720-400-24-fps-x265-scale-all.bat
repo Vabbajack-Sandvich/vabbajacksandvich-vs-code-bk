@@ -27,7 +27,7 @@ for %%f in (*.mp4) do (
 
 rem old working command for 1 resolution
 rem from 1 consistant resolution
-rem ffmpeg -i "%%f" -c:a copy -c:v libx265 -preset ultrafast -r 24 -vf "scale=960:400" "%%~nf-re-960-400-x265.mp4"
+rem ffmpeg -i "%%f" -c:a copy -c:v libx265 -preset ultrafast -r 24 -vf "scale=960:400" "%%~nf-re-960-400"
 
 rem new command for black bar
 rem and multi resolution
