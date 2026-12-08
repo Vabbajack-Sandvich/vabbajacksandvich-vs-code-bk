@@ -16,7 +16,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("zLineCombine"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bd5edf3fb773285b9882489210c1052f83f90bed"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("zLineCombine"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("zLineCombine"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _

@@ -3355,6 +3355,12 @@ global autorun := 0
 ;file array list
 global zflal := []
 
+;2026-12-08-10-21-38-AM
+;this is for zlf2m3u
+;z list files
+;file array list
+global zflal2m3u := []
+
 ;this is for
 ;zfilelisttoglobaltable
 ;file array list
@@ -3409,6 +3415,14 @@ global zdtflwibsearchpath := "C:\vc"
 ;this needs a ` for the *
 global zdtflwibsearchstring := "`*.mp4"
 global zdtflwibzfilelistoutputpath := "C:\vc"
+
+;2026-12-08-10-06-29-AM
+;zfilelisttom3u()
+global zfilelisttom3usearchpath := "C:\vc"
+;this needs a ` for the *
+global zfilelisttom3usearchstring := "`*.mp4"
+global zfilelisttom3uzfilelistoutputpath := "C:\vc"
+
 
 ;2026-07-17-19-19-50-PM
 ;zdatetimetoglobal
@@ -7438,6 +7452,43 @@ zfl(zlfdir, zlfext)
 return
 }
 
+
+;=====================================================================
+
+;2026-12-08-10-23-14-AM
+;modifying for m3u playlist generation
+;from file list
+zflm3u(zlfdir, zlfext)
+{
+	;msgbox "zfl"
+	if (zlfdir = "") {
+		return
+	}
+	if (zlfext = "") {
+		return
+	}
+	zflde := zde(zlfdir)
+	if (zflde = "") {
+		return
+	}
+	;ArrayObj.Push(Value, Value2, ..., ValueN)
+	;zlf global filelist
+	global zflal2m3u
+	;clear it
+	zflal2m3u := []
+	;loop through the files in the directory
+	Loop Files zlfdir "\" zlfext
+	{
+		;append file name without path to end of list
+		;zflal.push(A_LoopFileName)
+		;msgbox("A_LoopFileName = " A_LoopFileName)
+		zflal2m3u.push(zlfdir "\" A_LoopFileName)
+		;msgbox("zlfdir \ A_LoopFileName = " zlfdir "\" A_LoopFileName)
+	}
+return
+}
+
+
 ;=====================================================================
 
 ;2026-07-12-08-08-22-AM
@@ -7562,6 +7613,45 @@ zftl2(zftldir, zftlext, zlf2dir2)
 
 ;=====================================================================
 
+;2026-12-08-10-20-08-AM
+;for the m3u file list version
+;this does the same thing as zftl
+;but writes the file list
+;to a different directory
+;zftldir
+;expects a directory with no slash at the end
+;"D:\vc"
+;zftlext
+;expects *.extention
+;zlf2dir2 - second directory to output to
+;example usage
+;zfl2("D:\vc", "*.mp4", "D:\vc")
+
+zftl2m3u(zftldir, zftlext, zlf2dir2)
+{
+	;msgbox "zftl"
+	if (zftldir = "") {
+		return
+	}
+	if (zftlext = "") {
+		return
+	}
+	;global array for file list functions
+	global zflal2m3u
+	;populate the global array with the file list
+	;zfl("D:\vc", "*.mp4")
+	zflm3u(zftldir, zftlext)
+	;convert the array in to a string with line breaks
+	zfastr := zstringfromarray(zflal2m3u)
+	;msgbox "zfastr - " zfastr
+	;write the string to file
+	zwf(zlf2dir2 "\zfilelist.m3u", zfastr)
+	return
+}
+
+
+;=====================================================================
+
 ;directory to file list with input boxes
 ;this pops up 3 input boxes
 ;1 is the directory to parse
@@ -7592,10 +7682,12 @@ zdtflwib()
 	if not (zdtflwibox1.result = "Cancel") {
 		if (zdtflwibox1.value = "") {
 			zwmsg("zdtflwibox1.value = null")
+			suspend 1
 			return
 		}
 	}
 	else {
+		suspend 1
 		return
 	}
 	zdtflwibsearchpath := zdtflwibox1.value
@@ -7605,10 +7697,12 @@ zdtflwib()
 	if not (zdtflwibox2.result = "Cancel") {
 			if (zdtflwibox2.value = "") {
 				zwmsg("zdtflwibox2.value = null")
+				suspend 1
 				return
 			}
 	}
 	else {
+		suspend 1
 		return
 	}
 	
@@ -7626,11 +7720,13 @@ zdtflwib()
 			if (zdtflwibzfilelistoutputpath = "") {
 				;if thats blank too just exit
 				zwmsg("destination path blank and previous search path blank.")
+				suspend 1
 				return
 			}
 		}
 	}
 	else {
+		suspend 1
 		return
 	}
 	
@@ -7643,7 +7739,99 @@ zdtflwib()
 return
 }
 
+
 ;=====================================================================
+;2026-12-08-10-27-37-AM
+;modifying this to export the file list an m3u playlist
+
+zfilelisttom3u()
+{
+	;global zfilelisttom3usearchpath := "C:\vc"
+	;this needs a ` for the *
+	;global zfilelisttom3usearchstring := "`*.mp4"
+	;global zfilelisttom3uzfilelistoutputpath := "C:\vc"
+	global zfilelisttom3usearchpath
+	global zfilelisttom3usearchstring
+	global zfilelisttom3uzfilelistoutputpath 
+	;uses this zftl2(zftldir, zftlext, zlf2dir2)
+	;InputBoxObj := InputBox(Prompt, Title, Options, Default)
+	;zfilem3ubox1 := inputbox("directory to parse", "zonide - directory to file list", "", "D:\vc")
+	zfilem3ubox1 := inputbox("directory to file list export as m3u using search path", "zonide", "", zfilelisttom3usearchpath)
+	;msgbox("zfilem3ubox1.value = " zfilem3ubox1.value)
+	if not (zfilem3ubox1.result = "Cancel") {
+		if (zfilem3ubox1.value = "") {
+			zwmsg("zfilem3ubox1.value = null")
+			suspend 1
+			return
+		}
+	}
+	else {
+		suspend 1
+		return
+	}
+	zfilelisttom3usearchpath := zfilem3ubox1.value
+	;zfilem3ubox2 := inputbox("file extention to parse. expects `*.extention", "zonide - directory to file list", "", "`*.mp4")
+	zfilem3ubox2 := inputbox("file extention or wild cards to parse`nyou can use multiple wildcards like `*zonide`* and not just an extention like `*.mp4`nexpects `*.mp4 or `*blah`*", "zonide - directory to file list", "", zfilelisttom3usearchstring)
+	;msgbox("zfilem3ubox2.value = " zfilem3ubox2.value)
+	if not (zfilem3ubox2.result = "Cancel") {
+			if (zfilem3ubox2.value = "") {
+				zwmsg("zfilem3ubox2.value = null")
+				suspend 1
+				return
+			}
+	}
+	else {
+		suspend 1
+		return
+	}
+	
+	zfilelisttom3usearchstring := zfilem3ubox2.value
+	;zfilem3ubox3 := inputbox("directory to output the list to", "zonide - directory to file list", "", "D:\vc")
+	zfilem3ubox3 := inputbox("directory to output the list to. if this is left blank it will use the first path string.`n`nzfilelisttom3usearchpath - " zfilelisttom3usearchpath, "zonide - directory to file list", "", zfilelisttom3uzfilelistoutputpath)
+	;msgbox("zfilem3ubox3.value = " zfilem3ubox3.value)
+	;assuming they want to just use the first directory value
+	;check the value of the box
+	zfilelisttom3uzfilelistoutputpath := zfilem3ubox3.value
+	if not (zfilem3ubox3.result = "Cancel") {
+		if (zfilem3ubox3.value = "") {
+			;if its blank try to use the first value
+			zfilelisttom3uzfilelistoutputpath := zfilelisttom3usearchpath
+			if (zfilelisttom3uzfilelistoutputpath = "") {
+				;if thats blank too just exit
+				zwmsg("destination path blank and previous search path blank.")
+				suspend 1
+				return
+			}
+		}
+	}
+	else {
+		suspend 1
+		return
+	}
+	
+	
+	;if the output path is empty
+	;just use the first one
+	;zfl2("D:\vc", "*.mp4", "D:\vc")
+	;zftl2(zfilem3ubox1.value, zfilem3ubox2.value, zfilem3ubox3.value)
+	;zftl2(zfilelisttom3usearchpath, zfilelisttom3usearchstring, zfilelisttom3uzfilelistoutputpath)
+	zftl2m3u(zfilelisttom3usearchpath, zfilelisttom3usearchstring, zfilelisttom3uzfilelistoutputpath)
+return
+}
+
+
+;=====================================================================
+;2026-12-08-10-03-20-AM
+;modifying the zfilelist function
+;to be used to make the file list
+;in to an m3u play lists
+;using the file path it searches
+;to add to the file names
+;based on zdtflwib()
+
+
+;=====================================================================
+
 
 ;2026-08-06-03-43-45-AM
 ;base drive check function
@@ -9319,6 +9507,22 @@ zholdfbuttontoggle()
 return
 }
 
+
+;=====================================================================
+
+;2026-12-08-10-32-27-AM
+;zfilelisttom3u()
+;same as zfilelist
+;but adds the search
+;directory to the front of the entry
+;and exports to .m3u
+;control shift g
+
+$^+g::
+{
+zfilelisttom3u()
+return
+}
 
 ;=====================================================================
 

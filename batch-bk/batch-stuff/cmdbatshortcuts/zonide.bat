@@ -5,6 +5,8 @@ rem c:\zonide
 rem zonide.exe
 rem c:\zonide\zonide.exe
 
-cd C:\zonide\
+rem cd C:\zonide\
 
-start zonide.exe
+rem start zonide.exe
+
+powershell -Command "Start-Process cmd -WindowStyle Maximized -ArgumentList '/k cbool.bat & cd C:\zonide & start zonide.exe & exit' -Verb RunAs"

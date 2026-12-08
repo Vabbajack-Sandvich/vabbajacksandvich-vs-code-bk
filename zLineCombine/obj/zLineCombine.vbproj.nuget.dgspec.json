@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\zonide\\zip\\CODE\\visualstudio\\zLineCombine\\zLineCombine.vbproj": {}
+    "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zLineCombine\\zLineCombine.vbproj": {}
   },
   "projects": {
-    "C:\\zonide\\zip\\CODE\\visualstudio\\zLineCombine\\zLineCombine.vbproj": {
+    "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zLineCombine\\zLineCombine.vbproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\zonide\\zip\\CODE\\visualstudio\\zLineCombine\\zLineCombine.vbproj",
+        "projectUniqueName": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zLineCombine\\zLineCombine.vbproj",
         "projectName": "zLineCombine",
-        "projectPath": "C:\\zonide\\zip\\CODE\\visualstudio\\zLineCombine\\zLineCombine.vbproj",
+        "projectPath": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zLineCombine\\zLineCombine.vbproj",
         "packagesPath": "C:\\Users\\zonid\\.nuget\\packages\\",
-        "outputPath": "C:\\zonide\\zip\\CODE\\visualstudio\\zLineCombine\\obj\\",
+        "outputPath": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zLineCombine\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\zonid\\AppData\\Roaming\\NuGet\\NuGet.Config",

@@ -222,6 +222,7 @@
 
         For zI1 = 0 To zLiO - 1
             Application.DoEvents()
+
             Select Case zListState
                 Case 0
                     'equal
