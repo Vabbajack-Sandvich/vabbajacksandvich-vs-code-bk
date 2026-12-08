@@ -7736,7 +7736,8 @@ zdtflwib()
 	;zfl2("D:\vc", "*.mp4", "D:\vc")
 	;zftl2(zdtflwibox1.value, zdtflwibox2.value, zdtflwibox3.value)
 	zftl2(zdtflwibsearchpath, zdtflwibsearchstring, zdtflwibzfilelistoutputpath)
-return
+	suspend 1
+	return
 }
 
 
@@ -7816,7 +7817,8 @@ zfilelisttom3u()
 	;zftl2(zfilem3ubox1.value, zfilem3ubox2.value, zfilem3ubox3.value)
 	;zftl2(zfilelisttom3usearchpath, zfilelisttom3usearchstring, zfilelisttom3uzfilelistoutputpath)
 	zftl2m3u(zfilelisttom3usearchpath, zfilelisttom3usearchstring, zfilelisttom3uzfilelistoutputpath)
-return
+	suspend 1
+	return
 }
 
 
