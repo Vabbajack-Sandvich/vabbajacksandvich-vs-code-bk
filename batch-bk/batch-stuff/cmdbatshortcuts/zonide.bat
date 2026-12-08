@@ -9,4 +9,6 @@ rem cd C:\zonide\
 
 rem start zonide.exe
 
-powershell -Command "Start-Process cmd -WindowStyle Maximized -ArgumentList '/k cbool.bat & cd C:\zonide & start zonide.exe & exit' -Verb RunAs"
+rem powershell -Command "Start-Process cmd -WindowStyle Maximized -ArgumentList '/k cbool.bat & cd C:\zonide & start zonide.exe & exit' -Verb RunAs"
+
+powershell -Command "Start-Process cmd -WindowStyle Maximized -ArgumentList '/k zonidestart.bat' -Verb RunAs"
