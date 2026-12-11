@@ -4189,6 +4189,105 @@ Module vabbajacksandvich
 
     End Function
 
+    Public Function zTextLinesToListboxWithProgressIPFormat(zTLTLWPInputTxt As TextBox, zTLTLWPInputListBox As ListBox, zTLTLWPProgressBar As ProgressBar, Optional zTLTLWPListClear As Integer = 0)
+        '2026-12-11-12-51-49-PM
+        'updating this to have zcheckipformat for each list line
+
+        'this assumes that whichever text or list box exists
+        'and is correct
+        'this function adds every line of text to a list box
+        'this also clears the list box based on zListClear
+        'this wont clear the list unless its set to 1
+        'this also trims return characters when adding entires
+        'this also trims blank lines vbcrlf
+        If zTLTLWPInputTxt.Text = vbNullString Then Exit Function
+
+        'have to make sure the last character is a return character
+        Dim zLastCharacter1 As String
+        Dim zLastCharacter2 As String
+        zLastCharacter1 = Mid(zTLTLWPInputTxt.Text, Len(zTLTLWPInputTxt.Text))
+        zLastCharacter2 = Mid(zTLTLWPInputTxt.Text, Len(zTLTLWPInputTxt.Text) - 1)
+        If zLastCharacter1 <> Chr(13) And zLastCharacter2 <> Chr(10) Then
+            zTLTLWPInputTxt.Text = zTLTLWPInputTxt.Text & vbCrLf
+        End If
+
+        zTLTLWPProgressBar.Maximum = Len(zTLTLWPInputTxt.Text)
+        zTLTLWPProgressBar.Visible = True
+
+        Dim zRt As Integer, zRt2 As Integer, zTstr As String
+        Dim zRstop As Boolean
+        zRstop = False
+        zRt = InStr(zTLTLWPInputTxt.Text, vbCrLf)
+        If zRt = 0 Then
+            'no return character
+            'assuming just one line
+            If zTLTLWPListClear = 1 Then
+                zTLTLWPInputListBox.Items.Clear()
+            End If
+            If zCheckIPFormat(zTLTLWPInputTxt.Text) <> "" Then
+                zTLTLWPInputListBox.Items.Add(zTLTLWPInputTxt.Text)
+            End If
+        Else
+            If zTLTLWPListClear = 1 Then
+                zTLTLWPInputListBox.Items.Clear()
+            End If
+            'found a return character
+            'check to see if there is more than one
+            zRt2 = InStr(zRt + 2, zTLTLWPInputTxt.Text, vbCrLf)
+            If zRt2 > 0 Then
+                'there is more than one
+                zRt2 = zRt
+                zRt = 1
+                'first pass
+                zTstr = Mid(zTLTLWPInputTxt.Text, zRt, zRt2 - 1)
+                If zTstr <> vbNullString And zTstr <> vbCrLf Then
+                    If zCheckIPFormat(zTstr) <> "" Then
+                        zTLTLWPInputListBox.Items.Add(zTstr)
+                    End If
+                End If
+                    'every other pass to the end
+                    zRt = zRt2
+                zRt2 = InStr(zRt + 2, zTLTLWPInputTxt.Text, vbCrLf)
+                Do
+                    Application.DoEvents()
+                    'zTLTLWPProgressBar.Value = zRt
+                    zTstr = Mid(zTLTLWPInputTxt.Text, zRt + 2, zRt2 - zRt - 2)
+                    If zTstr <> vbNullString And zTstr <> vbCrLf Then
+                        If zCheckIPFormat(zTstr) <> "" Then
+                            zTLTLWPInputListBox.Items.Add(zTstr)
+                        End If
+                    End If
+                        zRt = zRt2
+                    zRt2 = InStr(zRt + 2, zTLTLWPInputTxt.Text, vbCrLf)
+                    zTLTLWPProgressBar.Value = zRt2
+                    If zRt2 = 0 Then
+                        zRstop = True
+                        zTstr = Mid(zTLTLWPInputTxt.Text, zRt, Len(zTLTLWPInputTxt.Text))
+                        If zTstr <> vbNullString And zTstr <> vbCrLf Then
+                            If zCheckIPFormat(zTstr) <> "" Then
+                                zTLTLWPInputListBox.Items.Add(zTstr)
+                            End If
+                        End If
+                        End If
+                Loop Until zRstop = True
+            Else
+                'there isnt more than one
+                'add the string to the list box minus the return character
+                zTstr = Mid(zTLTLWPInputTxt.Text, 1, Len(zTLTLWPInputTxt.Text) - 2)
+                If zCheckIPFormat(zTstr) <> "" Then
+                    zTLTLWPInputListBox.Items.Add(zTstr)
+                End If
+            End If
+            End If
+
+        zTLTLWPProgressBar.Value = zTLTLWPProgressBar.Maximum
+        zTLTLWPProgressBar.Visible = False
+        zTLTLWPProgressBar.Value = 0
+        zTLTLWPProgressBar.Maximum = 0
+
+    End Function
+
+
     Public Function zTextLinesToListbox(zTxt As TextBox, zList As ListBox, Optional zListClear As Integer = 0)
         'this assumes that whichever text or list box exists
         'and is correct
@@ -7747,6 +7846,219 @@ Module vabbajacksandvich
                         Return True
                     End Function, IntPtr.Zero)
     End Sub
+
+    Public Function zExtractFirst3IpSlots(zef3InputStr As String) As String
+        '2026-12-11-11-48-21-AM
+        'this takes an ip and checks its format
+        'then returns just the first 3 slots with the dot at the end
+        '192.168.10.1
+        'would return
+        '192.168.10.1
+        'returns nothing if the ip isnt formatted properly
+        'this comes from ziterate click
+
+        zef3InputStr = zNumFilterWithDot(zef3InputStr)
+
+        If zef3InputStr = "" Then
+            'msgbox("nothing in iteration input", vbSystemModal, "zBlocker")
+            Exit Function
+        End If
+
+        Dim zDot1 As Integer
+        Dim zDot2 As Integer
+        Dim zDot3 As Integer
+
+        Dim ztInput As String
+
+        ztInput = zef3InputStr
+
+        'no 3 dots in string
+        'will exit with nothing
+
+        zDot1 = InStr(1, ztInput, ".")
+        If zDot1 = 0 Then
+            'msgbox("incorrect format no first dot", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        zDot2 = InStr(zDot1 + 1, ztInput, ".")
+        If zDot2 = 0 Then
+            'msgbox("incorrect format no second dot", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        zDot3 = InStr(zDot2 + 1, ztInput, ".")
+        If zDot3 = 0 Then
+            'msgbox("incorrect format no third dot", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+
+        'have to get the values for the numbers between the dots
+        Dim zEntry1 As String
+        Dim zEntry2 As String
+        Dim zEntry3 As String
+        Dim zEntry4 As String
+
+        zEntry1 = Mid(ztInput, 1, zDot1 - 1)
+        zEntry2 = Mid(ztInput, zDot1 + 1, zDot2 - 1 - zDot1)
+        zEntry3 = Mid(ztInput, zDot2 + 1, zDot3 - 1 - zDot2)
+        zEntry4 = Mid(ztInput, zDot3 + 1, Len(ztInput))
+
+        'correct format so far, it has all three dots
+        'check for the length of the entries
+        If Len(zEntry1) = 0 Or Len(zEntry1) > 3 Then
+            'msgbox("incorrect format entry 1 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        If Len(zEntry2) = 0 Or Len(zEntry2) > 3 Then
+            'msgbox("incorrect format entry 2 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        If Len(zEntry3) = 0 Or Len(zEntry3) > 3 Then
+            'msgbox("incorrect format entry 3 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        If Len(zEntry4) = 0 Or Len(zEntry4) > 3 Then
+            'msgbox("incorrect format entry 4 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+
+        'seems like the format is correct
+
+        'check the range
+
+        If CInt(zEntry1) < 0 Or CInt(zEntry1) > 255 Then
+            'out of range
+            Exit Function
+        End If
+        If CInt(zEntry2) < 0 Or CInt(zEntry2) > 255 Then
+            'out of range
+            Exit Function
+        End If
+        If CInt(zEntry3) < 0 Or CInt(zEntry3) > 255 Then
+            'out of range
+            Exit Function
+        End If
+        If CInt(zEntry4) < 0 Or CInt(zEntry4) > 255 Then
+            'out of range
+            Exit Function
+        End If
+
+        'seems the range is right
+
+        zExtractFirst3IpSlots = zEntry1 & "." & zEntry2 & "." & zEntry3 & "."
+
+    End Function
+
+    Public Function zCheckIPFormat(zcipfStr As String) As String
+        '2026-12-11-11-48-21-AM
+        'this takes an ip and checks its format
+        'then returns the ip if its valid
+        'returns nothing if it isnt
+
+        zcipfStr = zNumFilterWithDot(zcipfStr)
+
+        If zcipfStr = "" Then
+            'msgbox("nothing in iteration input", vbSystemModal, "zBlocker")
+            Exit Function
+        End If
+
+        Dim zDot1 As Integer
+        Dim zDot2 As Integer
+        Dim zDot3 As Integer
+
+        Dim ztInput As String
+
+        ztInput = zcipfStr
+
+        'no 3 dots in string
+        'will exit with nothing
+
+        zDot1 = InStr(1, ztInput, ".")
+        If zDot1 = 0 Then
+            'msgbox("incorrect format no first dot", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        zDot2 = InStr(zDot1 + 1, ztInput, ".")
+        If zDot2 = 0 Then
+            'msgbox("incorrect format no second dot", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        zDot3 = InStr(zDot2 + 1, ztInput, ".")
+        If zDot3 = 0 Then
+            'msgbox("incorrect format no third dot", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+
+        'have to get the values for the numbers between the dots
+        Dim zEntry1 As String
+        Dim zEntry2 As String
+        Dim zEntry3 As String
+        Dim zEntry4 As String
+
+        zEntry1 = Mid(ztInput, 1, zDot1 - 1)
+        zEntry2 = Mid(ztInput, zDot1 + 1, zDot2 - 1 - zDot1)
+        zEntry3 = Mid(ztInput, zDot2 + 1, zDot3 - 1 - zDot2)
+        zEntry4 = Mid(ztInput, zDot3 + 1, Len(ztInput))
+
+        'correct format so far, it has all three dots
+        'check for the length of the entries
+        If Len(zEntry1) = 0 Or Len(zEntry1) > 3 Then
+            'msgbox("incorrect format entry 1 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        If Len(zEntry2) = 0 Or Len(zEntry2) > 3 Then
+            'msgbox("incorrect format entry 2 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        If Len(zEntry3) = 0 Or Len(zEntry3) > 3 Then
+            'msgbox("incorrect format entry 3 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+        If Len(zEntry4) = 0 Or Len(zEntry4) > 3 Then
+            'msgbox("incorrect format entry 4 too long", vbSystemModal, "zBlocker")
+            'zSetIterationInputDefault()
+            Exit Function
+        End If
+
+        'seems like the format is correct
+
+        'check the range
+
+        If CInt(zEntry1) < 0 Or CInt(zEntry1) > 255 Then
+            'out of range
+            Exit Function
+        End If
+        If CInt(zEntry2) < 0 Or CInt(zEntry2) > 255 Then
+            'out of range
+            Exit Function
+        End If
+        If CInt(zEntry3) < 0 Or CInt(zEntry3) > 255 Then
+            'out of range
+            Exit Function
+        End If
+        If CInt(zEntry4) < 0 Or CInt(zEntry4) > 255 Then
+            'out of range
+            Exit Function
+        End If
+
+        'seems the range is right
+
+        zCheckIPFormat = zEntry1 & "." & zEntry2 & "." & zEntry3 & "." & zEntry4
+
+    End Function
+
 
 
     '==================================================================================================

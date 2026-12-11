@@ -75,6 +75,11 @@ Partial Class frmZBlocker
         btOpenBatchFolder = New Button()
         btOpenListFolder = New Button()
         btTest = New Button()
+        txtGenerateRange = New TextBox()
+        btGenerateRangeFromIP = New Button()
+        btConvertOldListToBaseIP = New Button()
+        btGenerateRangeCommandsAndSaveBatch = New Button()
+        btAddToOld = New Button()
         SuspendLayout()
         ' 
         ' lstInput
@@ -633,13 +638,72 @@ Partial Class frmZBlocker
         btTest.UseVisualStyleBackColor = False
         btTest.Visible = False
         ' 
+        ' txtGenerateRange
+        ' 
+        txtGenerateRange.BackColor = Color.Black
+        txtGenerateRange.ForeColor = Color.LimeGreen
+        txtGenerateRange.Location = New Point(12, 714)
+        txtGenerateRange.Name = "txtGenerateRange"
+        txtGenerateRange.ScrollBars = ScrollBars.Vertical
+        txtGenerateRange.Size = New Size(309, 27)
+        txtGenerateRange.TabIndex = 55
+        ' 
+        ' btGenerateRangeFromIP
+        ' 
+        btGenerateRangeFromIP.BackColor = Color.Black
+        btGenerateRangeFromIP.ForeColor = Color.LimeGreen
+        btGenerateRangeFromIP.Location = New Point(327, 724)
+        btGenerateRangeFromIP.Name = "btGenerateRangeFromIP"
+        btGenerateRangeFromIP.Size = New Size(226, 56)
+        btGenerateRangeFromIP.TabIndex = 56
+        btGenerateRangeFromIP.Text = "Generate Range From IP And Save Batch"
+        btGenerateRangeFromIP.UseVisualStyleBackColor = False
+        ' 
+        ' btConvertOldListToBaseIP
+        ' 
+        btConvertOldListToBaseIP.BackColor = Color.Black
+        btConvertOldListToBaseIP.ForeColor = Color.LimeGreen
+        btConvertOldListToBaseIP.Location = New Point(83, 747)
+        btConvertOldListToBaseIP.Name = "btConvertOldListToBaseIP"
+        btConvertOldListToBaseIP.Size = New Size(238, 33)
+        btConvertOldListToBaseIP.TabIndex = 57
+        btConvertOldListToBaseIP.Text = "Convert Old To Base IP"
+        btConvertOldListToBaseIP.UseVisualStyleBackColor = False
+        ' 
+        ' btGenerateRangeCommandsAndSaveBatch
+        ' 
+        btGenerateRangeCommandsAndSaveBatch.BackColor = Color.Black
+        btGenerateRangeCommandsAndSaveBatch.ForeColor = Color.LimeGreen
+        btGenerateRangeCommandsAndSaveBatch.Location = New Point(559, 724)
+        btGenerateRangeCommandsAndSaveBatch.Name = "btGenerateRangeCommandsAndSaveBatch"
+        btGenerateRangeCommandsAndSaveBatch.Size = New Size(217, 56)
+        btGenerateRangeCommandsAndSaveBatch.TabIndex = 58
+        btGenerateRangeCommandsAndSaveBatch.Text = "Generate Range Commands And Save Batch From Old"
+        btGenerateRangeCommandsAndSaveBatch.UseVisualStyleBackColor = False
+        ' 
+        ' btAddToOld
+        ' 
+        btAddToOld.BackColor = Color.Black
+        btAddToOld.ForeColor = Color.LimeGreen
+        btAddToOld.Location = New Point(489, 122)
+        btAddToOld.Name = "btAddToOld"
+        btAddToOld.Size = New Size(107, 33)
+        btAddToOld.TabIndex = 59
+        btAddToOld.Text = "Add To Old"
+        btAddToOld.UseVisualStyleBackColor = False
+        ' 
         ' frmZBlocker
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         AutoScroll = True
         BackColor = Color.Black
-        ClientSize = New Size(800, 729)
+        ClientSize = New Size(823, 806)
+        Controls.Add(btAddToOld)
+        Controls.Add(btGenerateRangeCommandsAndSaveBatch)
+        Controls.Add(btConvertOldListToBaseIP)
+        Controls.Add(btGenerateRangeFromIP)
+        Controls.Add(txtGenerateRange)
         Controls.Add(btTest)
         Controls.Add(btOpenListFolder)
         Controls.Add(btOpenBatchFolder)
@@ -752,5 +816,10 @@ Partial Class frmZBlocker
     Friend WithEvents btOpenBatchFolder As Button
     Friend WithEvents btOpenListFolder As Button
     Friend WithEvents btTest As Button
+    Friend WithEvents txtGenerateRange As TextBox
+    Friend WithEvents btGenerateRangeFromIP As Button
+    Friend WithEvents btConvertOldListToBaseIP As Button
+    Private WithEvents btGenerateRangeCommandsAndSaveBatch As Button
+    Friend WithEvents btAddToOld As Button
 
 End Class

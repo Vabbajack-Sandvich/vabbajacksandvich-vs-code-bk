@@ -125,45 +125,35 @@
     'if it finds that the default path doesnt exist
     'it swaps it on load to the C drive
 
-    Public zBatchPath As String = "D:\"
+    Public zBatchPath As String = "C:\fwip\"
     'default
-    'zBatchPath = "D:\"
 
-    Public zListPath As String = "D:\zonide\fwip\"
+    Public zListPath As String = "c:\fwip\"
     'default
-    'zFwipDir = "D:\zonide\fwip\"
 
     Public Sub zbtLoadListClick()
+
+        '2026-12-11-12-49-16-PM
+        'adding zCheckIPFormat
+        'that way it wont load non ip lines
+        'if i accidentally put them in there
+        'going to have to add this to the save potion too
+        'skipping that for now and leaving the filter only for loading
+        'since i know i wont add stuff that isnt right during the runtime
+
         'My.Computer.FileSystem.WriteAllText(zBpFn, "mode=1", False, System.Text.Encoding.ASCII)
 
         'firewall ip list
-        'D:\zonide\fwip
         Dim zFwipDir As String
-        zFwipDir = "D:\zonide\fwip\"
+        zFwipDir = "C:\fwip\"
         zListPath = zFwipDir
-        zBatchPath = "D:\"
+        zBatchPath = "c:\fwip\"
 
-        'D:\zonide\fwip\fwip.txt
         Dim zFwip As String
-        zFwip = "D:\zonide\fwip\fwip.txt"
+        zFwip = "C:\fwip\fwip.txt"
 
         If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
-            zFwipDir = "c:\fwip\"
-            zListPath = zFwipDir
-            zBatchPath = "C:\"
-            'this only changes if the default d drive
-            'directory isnt there
-            'otherwise its D:\zonide\fwip\
-            zListPath = zFwipDir
-            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
-                My.Computer.FileSystem.CreateDirectory(zFwipDir)
-            End If
-        End If
-
-        If My.Computer.FileSystem.FileExists(zFwip) = False Then
-            zFwip = "C:\fwip\fwip.txt"
-            'the existing code creates a file in the directory already
-            'just have to change the variable
+            My.Computer.FileSystem.CreateDirectory(zFwipDir)
         End If
 
         Dim zFeFwip As Boolean
@@ -181,7 +171,8 @@
             txtOld.Text = zfileReader
             If txtOld.Text = "" Then Exit Sub
             'zTextLinesToListbox(txtOld, lstOld, 1)
-            zTextLinesToListboxWithProgress(txtOld, lstOld, pbSaveLoad, 1)
+            'zTextLinesToListboxWithProgress(txtOld, lstOld, pbSaveLoad, 1)
+            zTextLinesToListboxWithProgressIPFormat(txtOld, lstOld, pbSaveLoad, 1)
             'zDeduplicateListBox(lstOld)
             zDeduplicateListBoxWithProgress(lstOld, pbSaveLoad)
             zUpdateListboxCountLabels()
@@ -201,26 +192,14 @@
         'zDeduplicateListBox(lstOld)
         zDeduplicateListBoxWithProgress(lstOld, pbSaveLoad)
         Dim zFwip As String
-        zFwip = "d:\zonide\fwip\fwip.txt"
+        zFwip = "C:\fwip\fwip.txt"
 
         'firewall ip list
-        'D:\zonide\fwip
         Dim zFwipDir As String
-        zFwipDir = "D:\zonide\fwip\"
-
+        zFwipDir = "c:\fwip\"
         If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
-            zFwipDir = "c:\fwip\"
-            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
-                My.Computer.FileSystem.CreateDirectory(zFwipDir)
-            End If
+            My.Computer.FileSystem.CreateDirectory(zFwipDir)
         End If
-
-        If My.Computer.FileSystem.FileExists(zFwip) = False Then
-            zFwip = "C:\fwip\fwip.txt"
-            'the existing code creates a file in the directory already
-            'just have to change the variable
-        End If
-
 
         Dim zOutString As String
         'zOutString = zListboxtoStringWithReturn(lstOld)
@@ -240,53 +219,33 @@
             Exit Sub
         End If
 
-        'D:\fw-block-ips-in.bat
-        'D:\fw-block-ips-out.bat
         Dim zFwBatch As String
 
         If ckInBatch.Checked = True Then
-            zFwBatch = "D:\fw-block-ips-in.bat"
+            zFwBatch = "c:\fwip\fw-block-ips-in.bat"
         Else
-            zFwBatch = "D:\fw-block-ips-out.bat"
+            zFwBatch = "c:\fwip\fw-block-ips-out.bat"
         End If
 
-        'D:\zonide\fwip
         Dim zFwipDir As String
-        zFwipDir = "D:\zonide\fwip\"
+        zFwipDir = "c:\fwip\"
 
         If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
-            zFwipDir = "c:\fwip\"
-            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
-                My.Computer.FileSystem.CreateDirectory(zFwipDir)
-            End If
+            My.Computer.FileSystem.CreateDirectory(zFwipDir)
         End If
 
-        If My.Computer.FileSystem.FileExists(zFwBatch) = False Then
-            'the existing code creates a file in the directory already
-            'just have to change the variable
-            If ckInBatch.Checked = True Then
-                zFwBatch = "c:\fw-block-ips-in.bat"
-            Else
-                zFwBatch = "c:\fw-block-ips-out.bat"
-            End If
-        End If
-
+        'just overwrite
         My.Computer.FileSystem.WriteAllText(zFwBatch, txtOut.Text, False, System.Text.Encoding.ASCII)
 
     End Sub
 
-    Public zFrmMainDefWidth As Integer = 818
-    Public zFrmMainDefHeight As Integer = 776
+    Public zFrmMainDefWidth As Integer = 841
+    Public zFrmMainDefHeight As Integer = 853
+    Public zFrmMainMaxWidth As Integer = 841
+    Public zFrmMainMaxHeight As Integer = 853
     'frmMain default size
-    'width 818
-    'height 776
-
-    Public zFrmMainMaxWidth As Integer = 818
-    Public zFrmMainMaxHeight As Integer = 776
-    'frmMain max size
-    'width 818
-    'height 776
-
+    '841, 853
+    '
     Public Sub zFrmMainSetDefaultSize()
         Me.Width = zFrmMainDefWidth
         Me.Height = zFrmMainDefHeight
@@ -294,6 +253,20 @@
 
 
     Private Sub frmZBlocker_Load(sender As Object, e As EventArgs) Handles MyBase.Load
+        '2026-12-11-14-06-31-PM
+        '=====================
+        '=====================
+        'firewall rules
+        '=====================
+        'HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Services\SharedAccess\Parameters\FirewallPolicy\FirewallRules
+        '=====================
+        '2026-12-11-13-00-48-PM
+        'regex used to extract from .reg registry export files
+        'find
+        '(.*)RA4\=(.*)\|Name(.*)
+        'replace
+        '$2
+
         'zbtLoadListClick()
         'zSetIterationCheckboxDefaults()
         Me.TopMost = True
@@ -384,18 +357,11 @@
         'easiest way is if the default, dragon, directory isnt there
         'then just use the c drive versions
 
-        If My.Computer.FileSystem.FileExists("D:\fwbip.bat") = True Then
-            'D:\fwbip.bat
-            zBatchPath = "D:\"
+        'assume not dragon
+        'c:\fwbip.bat
+        zBatchPath = "C:\fwip\"
 
-            My.Computer.FileSystem.WriteAllText("D:\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
-        Else
-            'assume not dragon
-            'c:\fwbip.bat
-            zBatchPath = "C:\"
-
-            My.Computer.FileSystem.WriteAllText("c:\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
-        End If
+        My.Computer.FileSystem.WriteAllText("c:\fwip\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
 
         zSaveIPClick()
 
@@ -662,14 +628,7 @@
             Exit Sub
         End If
 
-        If My.Computer.FileSystem.FileExists("D:\fwbip.bat") = True Then
-            'D:\fwbip.bat
-            My.Computer.FileSystem.WriteAllText("D:\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
-        Else
-            'assume not dragon
-            'c:\fwbip.bat
-            My.Computer.FileSystem.WriteAllText("c:\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
-        End If
+        My.Computer.FileSystem.WriteAllText("c:\fwip\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
 
         zSaveIPClick()
 
@@ -775,14 +734,7 @@
         'easiest way is if the default, dragon, directory isnt there
         'then just use the c drive versions
 
-        If My.Computer.FileSystem.FileExists("D:\fwbip.bat") = True Then
-            'D:\fwbip.bat
-            My.Computer.FileSystem.WriteAllText("D:\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
-        Else
-            'assume not dragon
-            'c:\fwbip.bat
-            My.Computer.FileSystem.WriteAllText("c:\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
-        End If
+        My.Computer.FileSystem.WriteAllText("c:\fwip\fwbip.bat", txtOut.Text, False, System.Text.Encoding.ASCII)
 
         zSaveIPClick()
 
@@ -844,10 +796,6 @@
     Private Sub lstInput_KeyUp(sender As Object, e As KeyEventArgs) Handles lstInput.KeyUp
         zListBoxKeyUp(e.KeyCode, lstInput)
         zUpdateListboxCountLabels()
-    End Sub
-
-    Private Sub lstOld_SelectedIndexChanged(sender As Object, e As EventArgs) Handles lstOld.SelectedIndexChanged
-
     End Sub
 
     Private Sub lstOld_KeyUp(sender As Object, e As KeyEventArgs) Handles lstOld.KeyUp
@@ -969,4 +917,180 @@
         Clipboard.SetText(zTmpStr)
 
     End Sub
+
+    Private Sub btGenerateRangeFromIP_Click(sender As Object, e As EventArgs) Handles btGenerateRangeFromIP.Click
+
+        '2026-12-11-12-42-49-PM
+        'zCheckIPFormat() test
+        'txtGenerateRange.Text = zCheckIPFormat(txtGenerateRange.Text)
+        'Exit Sub
+
+        '2026-12-11-12-00-45-PM
+        'this checks the text box for a properly formated ip
+        'then extracts the first 3 stots
+        'then generates a netsh command for ranges
+
+        'netsh advfirewall firewall add rule name="Block IP Range In" dir=in action=block remoteip=192.168.1.10-192.168.1.50
+
+        txtOut.Text = ""
+
+        Dim zIpInput As String
+        zIpInput = txtGenerateRange.Text
+        zIpInput = zExtractFirst3IpSlots(zIpInput)
+        If zIpInput = "" Then
+            'nothing in textbox use the selected index from the input list
+            If lstInput.Items.Count <> 0 Then
+                If lstInput.SelectedIndex <> -1 Then
+                    zIpInput = zExtractFirst3IpSlots(lstInput.Items.Item(lstInput.SelectedIndex))
+                    If zIpInput = "" Then
+                        'the input list was fucked up too somehow
+                        MsgBox("invalid format or no input." & zR & "input in to text box next to button or click an entry from input box")
+                        txtGenerateRange.Text = zIpInput
+                        Exit Sub
+                    End If
+                Else
+                    MsgBox("invalid format or no input." & zR & "input in to text box next to button or click an entry from input box")
+                    txtGenerateRange.Text = zIpInput
+                    Exit Sub
+                End If
+            Else
+                MsgBox("invalid format or no input." & zR & "input in to text box next to button or click an entry from input box")
+                txtGenerateRange.Text = zIpInput
+                Exit Sub
+            End If
+        End If
+        txtGenerateRange.Text = zIpInput
+
+        Dim zCmdout As String
+        'range in an out commands
+        zCmdout = "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range In " & zIpInput & zQ & " dir=in action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255"
+        zCmdout = zCmdout & zR & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range Out " & zIpInput & zQ & " dir=out action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255" & zR
+
+        txtOut.Text = zCmdout
+
+        'save batch
+
+        'My.Computer.FileSystem.WriteAllText(zBpFn, "mode=1", False, System.Text.Encoding.ASCII)
+
+        If txtOut.Text = "" Then
+            MsgBox("nothing in output", vbSystemModal, "zBlocker")
+            Exit Sub
+        End If
+
+        Dim zFwBatch As String
+
+        zFwBatch = "c:\fwip\fw-block-in-out-range-full-list.bat"
+
+        Dim zFwipDir As String
+        zFwipDir = "c:\fwip\"
+
+        If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+            zFwipDir = "c:\fwip\"
+            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+                My.Computer.FileSystem.CreateDirectory(zFwipDir)
+            End If
+        End If
+
+        'just overwrite
+        My.Computer.FileSystem.WriteAllText(zFwBatch, txtOut.Text, False, System.Text.Encoding.ASCII)
+
+        zOpenWindowsDirectoryInExplorer(zBatchPath, "fw-block-in-out-range-full-list.bat")
+
+
+    End Sub
+
+    Private Sub btConvertOldListToBaseIP_Click(sender As Object, e As EventArgs) Handles btConvertOldListToBaseIP.Click
+        '2026-12-11-13-08-02-PM
+        'this goes through the old list
+        'and sets its to the first 3 entries with a 0 at the end
+        '192.168.12.111
+        'would be
+        '192.168.12.0
+        'this is easier than writing something to check for ranges instead of individual ip ranges
+        'i would have to check for each spot from 0 to 255
+        'then possibly for individual ranges
+        'but nah im not doing that
+        'if the range blocks something it shouldnt ill notice and have to fix the rule
+        If lstOld.Items.Count = 0 Then Exit Sub
+        lstUnique.Items.Clear()
+        Dim zIterator As Integer
+        For zIterator = 0 To lstOld.Items.Count - 1
+            Application.DoEvents()
+            lstUnique.Items.Add(zExtractFirst3IpSlots(lstOld.Items(zIterator)) & "0")
+        Next
+        'deduplicate the unique list
+        zDeduplicateListBox(lstUnique)
+        lstOld.Items.Clear()
+        zMoveList(lstUnique, lstOld)
+        lstUnique.Items.Clear()
+        zUpdateListboxCountLabels()
+    End Sub
+
+    Private Sub btGenerateRangeCommands_Click(sender As Object, e As EventArgs) Handles btGenerateRangeCommandsAndSaveBatch.Click
+        '2026-12-11-13-24-12-PM
+        'this generates in and out ranges for any ip in the list
+        'its best to convert to base ips before doing this
+        'the conversion doesnt check for non ranges
+
+        If lstOld.Items.Count = 0 Then Exit Sub
+
+        Dim zIpInput As String
+
+        Dim zIterator As Integer
+        Dim zTmpString As String
+
+        Dim zCmdout As String
+
+        For zIterator = 0 To lstOld.Items.Count - 1
+            Application.DoEvents()
+            zIpInput = lstOld.Items.Item(zIterator)
+            zIpInput = zExtractFirst3IpSlots(zIpInput)
+            'If zIpInput = "" Then
+
+            'range in an out commands
+            zCmdout = zCmdout & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range In " & zIpInput & zQ & " dir=in action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255"
+            zCmdout = zCmdout & zR & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range Out " & zIpInput & zQ & " dir=out action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255" & zR
+
+        Next
+
+        txtOut.Text = zCmdout
+
+        'save batch
+
+        'My.Computer.FileSystem.WriteAllText(zBpFn, "mode=1", False, System.Text.Encoding.ASCII)
+
+        If txtOut.Text = "" Then
+            MsgBox("nothing in output", vbSystemModal, "zBlocker")
+            Exit Sub
+        End If
+
+        Dim zFwBatch As String
+
+        zFwBatch = "c:\fwip\fw-block-in-out-range-full-list.bat"
+
+        Dim zFwipDir As String
+        zFwipDir = "c:\fwip\"
+
+        If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+            zFwipDir = "c:\fwip\"
+            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+                My.Computer.FileSystem.CreateDirectory(zFwipDir)
+            End If
+        End If
+
+        'just overwrite
+        My.Computer.FileSystem.WriteAllText(zFwBatch, txtOut.Text, False, System.Text.Encoding.ASCII)
+
+        zOpenWindowsDirectoryInExplorer(zBatchPath, "fw-block-in-out-range-full-list.bat")
+
+
+    End Sub
+
+    Private Sub btAddToOld_Click(sender As Object, e As EventArgs) Handles btAddToOld.Click
+        If lstInput.Items.Count = 0 Then Exit Sub
+        zAddOneListboxToAnotherWithProgress(lstInput, lstOld, pbSaveLoad)
+        zDeduplicateListBox(lstOld)
+        zUpdateListboxCountLabels()
+    End Sub
 End Class
+
