@@ -3652,6 +3652,7 @@ Imports System.Text
 Imports System.Windows.Forms.AxHost
 Imports System.Windows.Forms.VisualStyles.VisualStyleElement.TaskbarClock
 Imports System.Xml
+Imports Accessibility
 Imports zWindowList.vabbajacksandvich
 
 Module vabbajacksandvich
@@ -4245,8 +4246,8 @@ Module vabbajacksandvich
                         zTLTLWPInputListBox.Items.Add(zTstr)
                     End If
                 End If
-                    'every other pass to the end
-                    zRt = zRt2
+                'every other pass to the end
+                zRt = zRt2
                 zRt2 = InStr(zRt + 2, zTLTLWPInputTxt.Text, vbCrLf)
                 Do
                     Application.DoEvents()
@@ -4257,7 +4258,7 @@ Module vabbajacksandvich
                             zTLTLWPInputListBox.Items.Add(zTstr)
                         End If
                     End If
-                        zRt = zRt2
+                    zRt = zRt2
                     zRt2 = InStr(zRt + 2, zTLTLWPInputTxt.Text, vbCrLf)
                     zTLTLWPProgressBar.Value = zRt2
                     If zRt2 = 0 Then
@@ -4268,7 +4269,7 @@ Module vabbajacksandvich
                                 zTLTLWPInputListBox.Items.Add(zTstr)
                             End If
                         End If
-                        End If
+                    End If
                 Loop Until zRstop = True
             Else
                 'there isnt more than one
@@ -4278,7 +4279,7 @@ Module vabbajacksandvich
                     zTLTLWPInputListBox.Items.Add(zTstr)
                 End If
             End If
-            End If
+        End If
 
         zTLTLWPProgressBar.Value = zTLTLWPProgressBar.Maximum
         zTLTLWPProgressBar.Visible = False
@@ -5057,6 +5058,79 @@ Module vabbajacksandvich
             zList.Items.Add(zTmp(zI))
         Next
     End Function
+
+    Public Function zRemoveExemptIPsWithProgress(zList As ListBox, zProgress As ProgressBar)
+
+        '2026-12-12-12-34-01-PM
+        'modding this to remove list entries for
+        '0.0.0.0
+        '8.8.8.8
+
+        'this assumes it wont ever receive a bad control
+        'and will crash if it does
+        'which means, if you send a listbox that doesnt exist
+        'to this function, it will error with no handling
+        'this is also limited to 50000 entries
+        'any more than that is stupid to use vb for
+        'and thats within the range of merging small bits of code
+        'and not being insane with the temp array
+        'assumes list and progress bar are there
+        'assumes progress bar is hidden, shows it while in use then hides it
+        Dim zC As Integer = zList.Items.Count
+        If zC = 0 Then Exit Function
+        If zC > 50001 Then Exit Function
+        Dim zTmp(50000) As String
+        'the temp array will only ever go up to the listbox count
+        'so theres not really a reason to worry about that
+        Dim zI As Integer
+        Dim zSi As String
+        Dim zTmpCount As Integer = 0
+        'im going to have to make a rolling index for the tempcount
+        'so that it adds based on its own count and not the listindex
+        zI = 0
+        zProgress.Maximum = zC
+        zProgress.Visible = True
+        For zI = 0 To zC - 1
+            Application.DoEvents()
+            zProgress.Value = zI + 1
+            zSi = zList.Items.Item(zI)
+            If zI = 0 Then
+                If zSi <> "0.0.0.0" And zSi <> "8.8.8.8" And zSi <> "255.255.255.255" Then
+                    If zExtractFirst3IpSlots(zSi) <> "192.168.18." Then
+                        zTmp(zI) = zSi
+                        zTmpCount = 1
+                    End If
+                End If
+            Else
+                If zSi <> "0.0.0.0" And zSi <> "8.8.8.8" And zSi <> "255.255.255.255" Then
+                    If zExtractFirst3IpSlots(zSi) <> "192.168.18." Then
+                        zTmpCount = zTmpCount + 1
+                        zTmp(zTmpCount - 1) = zSi
+                    End If
+                End If
+            End If
+        Next
+        'now the temp list is full and scanned
+        'now i need to clear the real list
+        'then add the temp list to it
+        'and clear the temp list
+        zList.Items.Clear()
+
+        If zTmpCount <> 0 Then
+            'now add the temp list to the normal list
+            For zI = 0 To zTmpCount - 1
+                Application.DoEvents()
+                'Debug.Print(zTmp(zI))
+                zList.Items.Add(zTmp(zI))
+            Next
+        End If
+
+        zProgress.Visible = False
+        zProgress.Value = 0
+        zProgress.Maximum = 0
+
+    End Function
+
     Public Function zDeduplicateListBoxWithProgress(zList As ListBox, zProgress As ProgressBar)
         'this assumes it wont ever receive a bad control
         'and will crash if it does
@@ -5134,15 +5208,20 @@ Module vabbajacksandvich
         'then add the temp list to it
         'and clear the temp list
         zList.Items.Clear()
+
         'now add the temp list to the normal list
-        For zI = 0 To zTmpCount - 1
-            Application.DoEvents()
-            'Debug.Print(zTmp(zI))
-            zList.Items.Add(zTmp(zI))
-        Next
+        If zTmpCount <> 0 Then
+            For zI = 0 To zTmpCount - 1
+                Application.DoEvents()
+                'Debug.Print(zTmp(zI))
+                zList.Items.Add(zTmp(zI))
+            Next
+        End If
+
         zProgress.Visible = False
         zProgress.Value = 0
         zProgress.Maximum = 0
+
     End Function
     Public Function zInsertTextIntoRichTextbox(zTxt As RichTextBox, zStr As String, Optional zRt As Integer = 0, Optional zScrollScan As Integer = 0)
         'assumes textbox is real
@@ -8082,6 +8161,135 @@ Module vabbajacksandvich
         }
 
         Process.Start(psi)
+
+    End Sub
+
+    Public Function zFilterIPSingleLineWiresharkEndpointDumpCSV(zInputString As String) As String
+        '2026-12-12-12-18-09-PM
+        'this filters wire shark endpoint dump for csv
+        'the line entries look like this
+        '       "23.44.131.133",28,7837,15,6579,13,1258,"","","","","",""
+        'going to check for the first and second set of quotes
+        'returns the ip entry
+
+        'this just scans the string then adds the valid entry to the listbox
+
+        If zInputString = vbNullString Then Exit Function
+
+        Dim zQuote1 As Integer
+        Dim zQuote2 As Integer
+
+        zQuote1 = InStr(1, zInputString, zQ)
+        If zQuote1 <> 0 Then
+            zQuote2 = InStr(zQuote1 + 1, zInputString, zQ)
+            If zQuote2 <> 0 Then
+                zFilterIPSingleLineWiresharkEndpointDumpCSV = Mid(zInputString, zQuote1 + 1, zQuote2 - zQuote1 - 1)
+            End If
+        End If
+
+    End Function
+
+    Public Sub zFilterIPWiresharkEndpointDumpCSV(zfipwsInputstring As String, zfwsedList As ListBox, Optional zListClear As Integer = 0)
+        '2026-12-12-11-57-00-AM
+        'expects working listbox control or it will crash
+
+        'doesnt check for duplicates just adds the entry after checks
+        'and extraction
+
+        'scans the string for lines checking for returns
+        'scans each line for a valid ip matching the wireshark endpoint csv dump
+        'then adds it to the listbox
+
+        'starting from textlines to listbox
+
+        'this assumes that whichever text or list box exists
+        'and is correct
+        'this function adds every line of text to a list box
+        'this also clears the list box based on zfwsedListClear
+        'this wont clear the list unless its set to 1
+        'this also trims return characters when adding entires
+        'this also trims blank lines vbcrlf
+
+        If zfipwsInputstring = vbNullString Then Exit Sub
+
+        'have to make sure the last character is a return character
+
+        Dim zLastCharacter1 As String
+        Dim zLastCharacter2 As String
+        zLastCharacter1 = Mid(zfipwsInputstring, Len(zfipwsInputstring))
+        zLastCharacter2 = Mid(zfipwsInputstring, Len(zfipwsInputstring) - 1)
+        If zLastCharacter1 <> Chr(13) And zLastCharacter2 <> Chr(10) Then
+            zfipwsInputstring = zfipwsInputstring & vbCrLf
+        End If
+        Dim zRt As Integer, zRt2 As Integer, zTstr As String
+        Dim zRstop As Boolean
+        zRstop = False
+        Dim zTempIpCheck As String
+        zRt = InStr(zfipwsInputstring, vbCrLf)
+        If zRt = 0 Then
+            'no return character
+            'assuming just one line
+            If zListClear = 1 Then
+                zfwsedList.Items.Clear()
+            End If
+            zTempIpCheck = zFilterIPSingleLineWiresharkEndpointDumpCSV(zfipwsInputstring)
+            If zTempIpCheck <> vbNullString Then
+                zfwsedList.Items.Add(zTempIpCheck)
+            End If
+        Else
+            If zListClear = 1 Then
+                zfwsedList.Items.Clear()
+            End If
+            'found a return character
+            'check to see if there is more than one
+            zRt2 = InStr(zRt + 2, zfipwsInputstring, vbCrLf)
+            If zRt2 > 0 Then
+                'there is more than one
+                zRt2 = zRt
+                zRt = 1
+                'first pass
+                zTstr = Mid(zfipwsInputstring, zRt, zRt2 - 1)
+                If zTstr <> vbNullString And zTstr <> vbCrLf Then
+                    zTempIpCheck = zFilterIPSingleLineWiresharkEndpointDumpCSV(zTstr)
+                    If zTempIpCheck <> vbNullString Then
+                        zfwsedList.Items.Add(zTempIpCheck)
+                    End If
+                End If
+                'every other pass to the end
+                zRt = zRt2
+                zRt2 = InStr(zRt + 2, zfipwsInputstring, vbCrLf)
+                Do
+                    Application.DoEvents()
+                    zTstr = Mid(zfipwsInputstring, zRt + 2, zRt2 - zRt - 2)
+                    If zTstr <> vbNullString And zTstr <> vbCrLf Then
+                        zTempIpCheck = zFilterIPSingleLineWiresharkEndpointDumpCSV(zTstr)
+                        If zTempIpCheck <> vbNullString Then
+                            zfwsedList.Items.Add(zTempIpCheck)
+                        End If
+                    End If
+                    zRt = zRt2
+                    zRt2 = InStr(zRt + 2, zfipwsInputstring, vbCrLf)
+                    If zRt2 = 0 Then
+                        zRstop = True
+                        zTstr = Mid(zfipwsInputstring, zRt, Len(zfipwsInputstring))
+                        If zTstr <> vbNullString And zTstr <> vbCrLf Then
+                            zTempIpCheck = zFilterIPSingleLineWiresharkEndpointDumpCSV(zTstr)
+                            If zTempIpCheck <> vbNullString Then
+                                zfwsedList.Items.Add(zTempIpCheck)
+                            End If
+                        End If
+                    End If
+                Loop Until zRstop = True
+            Else
+                'there isnt more than one
+                'add the string to the list box minus the return character
+                zTstr = Mid(zfipwsInputstring, 1, Len(zfipwsInputstring) - 2)
+                zTempIpCheck = zFilterIPSingleLineWiresharkEndpointDumpCSV(zTstr)
+                If zTempIpCheck <> vbNullString Then
+                    zfwsedList.Items.Add(zTempIpCheck)
+                End If
+            End If
+        End If
 
     End Sub
 

@@ -59,40 +59,6 @@
       "Orientation": 0,
       "VerticalTabListWidth": 256,
       "FloatingWindowState": {
-        "Id": "6693e3a5-825f-4b3e-875e-619aade506e5",
-        "Display": 0,
-        "X": 728,
-        "Y": -16,
-        "Width": 989,
-        "Height": 746,
-        "WindowState": 2
-      },
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 0,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "frmZBlocker.vb",
-              "DocumentMoniker": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zBlocker\\frmZBlocker.vb",
-              "RelativeDocumentMoniker": "frmZBlocker.vb",
-              "ToolTip": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zBlocker\\frmZBlocker.vb",
-              "RelativeToolTip": "frmZBlocker.vb",
-              "ViewState": "AgIAAKwEAAAAAAAAAAAawMcEAAAuAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
-              "WhenOpened": "2025-10-21T18:31:00.968Z",
-              "EditorCaption": ""
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "Orientation": 0,
-      "VerticalTabListWidth": 256,
-      "FloatingWindowState": {
         "Id": "675876e8-c514-40df-8ce2-b2ec71cb7e0a",
         "Display": 0,
         "X": 37,
@@ -114,9 +80,43 @@
               "RelativeDocumentMoniker": "vabbajacksandvich.vb",
               "ToolTip": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zBlocker\\vabbajacksandvich.vb",
               "RelativeToolTip": "vabbajacksandvich.vb",
-              "ViewState": "AgIAAHEfAAAAAAAAAAAqwIMfAAATAAAAAAAAAA==",
+              "ViewState": "AgIAANsTAAAAAAAAAAD4v/cTAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
               "WhenOpened": "2025-10-21T18:34:09.257Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "FloatingWindowState": {
+        "Id": "6693e3a5-825f-4b3e-875e-619aade506e5",
+        "Display": 0,
+        "X": 728,
+        "Y": -16,
+        "Width": 989,
+        "Height": 746,
+        "WindowState": 2
+      },
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "frmZBlocker.vb",
+              "DocumentMoniker": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zBlocker\\frmZBlocker.vb",
+              "RelativeDocumentMoniker": "frmZBlocker.vb",
+              "ToolTip": "C:\\zonide\\zip\\CODE\\vabbajacksandvich-code-non-repo-bk\\visualstudio\\zBlocker\\frmZBlocker.vb",
+              "RelativeToolTip": "frmZBlocker.vb",
+              "ViewState": "AgIAAMsEAAAAAAAAAAAYwOAEAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003361|",
+              "WhenOpened": "2025-10-21T18:31:00.968Z",
               "EditorCaption": ""
             }
           ]

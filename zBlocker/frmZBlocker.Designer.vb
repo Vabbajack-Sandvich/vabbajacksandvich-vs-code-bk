@@ -82,6 +82,8 @@ Partial Class frmZBlocker
         btAddToOld = New Button()
         btGenerateRangeFromAllInputIPThenRunBAT = New Button()
         btAddToInput = New Button()
+        btFilterWireSharkEndpointDumpCSV = New Button()
+        btGetUnique = New Button()
         SuspendLayout()
         ' 
         ' lstInput
@@ -89,7 +91,7 @@ Partial Class frmZBlocker
         lstInput.BackColor = Color.Black
         lstInput.ForeColor = Color.LimeGreen
         lstInput.FormattingEnabled = True
-        lstInput.Location = New Point(338, 12)
+        lstInput.Location = New Point(338, 32)
         lstInput.Name = "lstInput"
         lstInput.Size = New Size(309, 104)
         lstInput.Sorted = True
@@ -162,11 +164,11 @@ Partial Class frmZBlocker
         ' 
         txtOut.BackColor = Color.Black
         txtOut.ForeColor = Color.LimeGreen
-        txtOut.Location = New Point(338, 162)
+        txtOut.Location = New Point(338, 194)
         txtOut.Multiline = True
         txtOut.Name = "txtOut"
         txtOut.ScrollBars = ScrollBars.Vertical
-        txtOut.Size = New Size(309, 144)
+        txtOut.Size = New Size(309, 112)
         txtOut.TabIndex = 9
         ' 
         ' btCopy
@@ -552,7 +554,7 @@ Partial Class frmZBlocker
         ' 
         btClearListInput.BackColor = Color.Black
         btClearListInput.ForeColor = Color.LimeGreen
-        btClearListInput.Location = New Point(602, 122)
+        btClearListInput.Location = New Point(603, 141)
         btClearListInput.Name = "btClearListInput"
         btClearListInput.Size = New Size(45, 33)
         btClearListInput.TabIndex = 44
@@ -562,7 +564,7 @@ Partial Class frmZBlocker
         ' lblstInput
         ' 
         lblstInput.AutoSize = True
-        lblstInput.Location = New Point(342, 123)
+        lblstInput.Location = New Point(338, 5)
         lblstInput.Name = "lblstInput"
         lblstInput.Size = New Size(17, 20)
         lblstInput.TabIndex = 45
@@ -687,7 +689,7 @@ Partial Class frmZBlocker
         ' 
         btAddToOld.BackColor = Color.Black
         btAddToOld.ForeColor = Color.LimeGreen
-        btAddToOld.Location = New Point(489, 122)
+        btAddToOld.Location = New Point(490, 141)
         btAddToOld.Name = "btAddToOld"
         btAddToOld.Size = New Size(107, 33)
         btAddToOld.TabIndex = 59
@@ -698,7 +700,7 @@ Partial Class frmZBlocker
         ' 
         btGenerateRangeFromAllInputIPThenRunBAT.BackColor = Color.Black
         btGenerateRangeFromAllInputIPThenRunBAT.ForeColor = Color.LimeGreen
-        btGenerateRangeFromAllInputIPThenRunBAT.Location = New Point(416, 786)
+        btGenerateRangeFromAllInputIPThenRunBAT.Location = New Point(520, 786)
         btGenerateRangeFromAllInputIPThenRunBAT.Name = "btGenerateRangeFromAllInputIPThenRunBAT"
         btGenerateRangeFromAllInputIPThenRunBAT.Size = New Size(256, 56)
         btGenerateRangeFromAllInputIPThenRunBAT.TabIndex = 60
@@ -716,6 +718,28 @@ Partial Class frmZBlocker
         btAddToInput.Text = "Add To Input"
         btAddToInput.UseVisualStyleBackColor = False
         ' 
+        ' btFilterWireSharkEndpointDumpCSV
+        ' 
+        btFilterWireSharkEndpointDumpCSV.BackColor = Color.Black
+        btFilterWireSharkEndpointDumpCSV.ForeColor = Color.LimeGreen
+        btFilterWireSharkEndpointDumpCSV.Location = New Point(258, 786)
+        btFilterWireSharkEndpointDumpCSV.Name = "btFilterWireSharkEndpointDumpCSV"
+        btFilterWireSharkEndpointDumpCSV.Size = New Size(256, 56)
+        btFilterWireSharkEndpointDumpCSV.TabIndex = 62
+        btFilterWireSharkEndpointDumpCSV.Text = "Filter Wireshark Endpoint Dump CSV"
+        btFilterWireSharkEndpointDumpCSV.UseVisualStyleBackColor = False
+        ' 
+        ' btGetUnique
+        ' 
+        btGetUnique.BackColor = Color.Black
+        btGetUnique.ForeColor = Color.LimeGreen
+        btGetUnique.Location = New Point(377, 142)
+        btGetUnique.Name = "btGetUnique"
+        btGetUnique.Size = New Size(107, 33)
+        btGetUnique.TabIndex = 63
+        btGetUnique.Text = "Get Unique"
+        btGetUnique.UseVisualStyleBackColor = False
+        ' 
         ' frmZBlocker
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
@@ -723,6 +747,8 @@ Partial Class frmZBlocker
         AutoScroll = True
         BackColor = Color.Black
         ClientSize = New Size(823, 854)
+        Controls.Add(btGetUnique)
+        Controls.Add(btFilterWireSharkEndpointDumpCSV)
         Controls.Add(btAddToInput)
         Controls.Add(btGenerateRangeFromAllInputIPThenRunBAT)
         Controls.Add(btAddToOld)
@@ -849,5 +875,7 @@ Partial Class frmZBlocker
     Friend WithEvents btAddToOld As Button
     Friend WithEvents btGenerateRangeFromAllInputIPThenRunBAT As Button
     Friend WithEvents btAddToInput As Button
+    Friend WithEvents btFilterWireSharkEndpointDumpCSV As Button
+    Friend WithEvents btGetUnique As Button
 
 End Class

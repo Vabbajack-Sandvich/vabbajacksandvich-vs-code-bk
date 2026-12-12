@@ -756,7 +756,13 @@
 
         zExtractRemoteAddressFromTCPViewConTextBoxAddToListbox(txtInput, lstInput, 0)
 
+        '2026-12-12-12-31-03-PM
+        'added wireshark ip endpoint dump csv pattern search
+        zFilterIPWiresharkEndpointDumpCSV(txtInput.Text, lstInput, 1)
+
         zDeduplicateListBoxWithProgress(lstInput, pbSaveLoad)
+
+        zRemoveExemptIPsWithProgress(lstInput, pbSaveLoad)
 
         zUpdateListboxCountLabels()
 
@@ -1226,6 +1232,23 @@
         zDeduplicateListBox(lstInput)
         zUpdateListboxCountLabels()
         lstUnique.Items.Clear()
+    End Sub
+
+    Private Sub btFilterWireSharkEndpointDumpCSV_Click(sender As Object, e As EventArgs) Handles btFilterWireSharkEndpointDumpCSV.Click
+        zFilterIPWiresharkEndpointDumpCSV(txtInput.Text, lstInput, 1)
+        zDeduplicateListBoxWithProgress(lstInput, pbSaveLoad)
+    End Sub
+
+    Private Sub btGetUnique_Click(sender As Object, e As EventArgs) Handles btGetUnique.Click
+        lstUnique.Items.Clear()
+        zCompareListBoxesKeepOnlyUnique(lstInput, lstOld, lstUnique)
+        If lstUnique.Items.Count <> 0 Then
+            zMoveList(lstUnique, lstInput)
+        Else
+            lstInput.Items.Clear()
+        End If
+        lstUnique.Items.Clear()
+        zUpdateListboxCountLabels()
     End Sub
 End Class
 
