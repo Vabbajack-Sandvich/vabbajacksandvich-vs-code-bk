@@ -53,7 +53,6 @@
         zUpdateListboxCountLabels()
     End Sub
 
-
     Private Sub btInput_Click(sender As Object, e As EventArgs) Handles btInput.Click
         zInputButtonClick()
     End Sub
@@ -1249,6 +1248,175 @@
         End If
         lstUnique.Items.Clear()
         zUpdateListboxCountLabels()
+    End Sub
+
+    Private Sub btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld_Click(sender As Object, e As EventArgs) Handles btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.Click
+
+        '2026-12-12-13-41-58-PM
+        'all in one button
+        'filter all filters to input box
+        'dedupe
+        'get unique from old
+        'add to old
+        'generate range batch file
+        'then save and run it
+
+        '==========================================================================
+        'btFilterAndCopyToClipboard_Click
+
+        'ip filter
+        zTextLinesToListboxIPAdressFilter(txtInput, lstInput, 1)
+
+        'tldr
+        'this filters the input and only adds an entry
+        'if it matches the tcpview copy paste format
+        zExtractRemoteAddressFromTCPViewTextBoxAddToListbox(txtInput, lstInput, 0)
+
+        zExtractRemoteAddressFromTCPViewConTextBoxAddToListbox(txtInput, lstInput, 0)
+
+        '2026-12-12-12-31-03-PM
+        'added wireshark ip endpoint dump csv pattern search
+        zFilterIPWiresharkEndpointDumpCSV(txtInput.Text, lstInput, 1)
+
+        zDeduplicateListBoxWithProgress(lstInput, pbSaveLoad)
+
+        zRemoveExemptIPsWithProgress(lstInput, pbSaveLoad)
+
+        zUpdateListboxCountLabels()
+
+        'adding this to prevent screw ups
+        If lstInput.Items.Count = 0 Then
+            MsgBox("nothing in input listbox", vbSystemModal, "zBlocker")
+            Exit Sub
+        End If
+
+        Dim zIterator As Integer
+        Dim zTempOutStr As String
+
+        For zIterator = 0 To lstInput.Items.Count - 1
+            Application.DoEvents()
+            zTempOutStr = zTempOutStr & lstInput.Items.Item(zIterator) & zR
+        Next
+
+        Clipboard.Clear()
+        Clipboard.SetText(zTempOutStr)
+
+        '==========================================================================
+        'btGetUnique_Click()
+
+        lstUnique.Items.Clear()
+        zCompareListBoxesKeepOnlyUnique(lstInput, lstOld, lstUnique)
+        If lstUnique.Items.Count <> 0 Then
+            zMoveList(lstUnique, lstInput)
+        Else
+            lstInput.Items.Clear()
+        End If
+        lstUnique.Items.Clear()
+        zUpdateListboxCountLabels()
+
+
+        '==========================================================================
+        'btAddToOld_Click()
+        If lstInput.Items.Count = 0 Then Exit Sub
+        zAddOneListboxToAnotherWithProgress(lstInput, lstOld, pbSaveLoad)
+        zDeduplicateListBox(lstOld)
+        zUpdateListboxCountLabels()
+
+        '==========================================================================
+        'btGenerateRangeFromAllInputIPThenRunBAT_Click
+
+        '2026-12-11-23-25-46-PM
+        'modding this to just iterate through the input list
+
+        If lstInput.Items.Count = 0 Then
+            MsgBox("no items in input box")
+            Exit Sub
+        End If
+
+        '2026-12-11-12-42-49-PM
+        'zCheckIPFormat() test
+        'txtGenerateRange.Text = zCheckIPFormat(txtGenerateRange.Text)
+        'Exit Sub
+
+        '2026-12-11-12-00-45-PM
+        'this checks the text box for a properly formated ip
+        'then extracts the first 3 stots
+        'then generates a netsh command for ranges
+
+        'netsh advfirewall firewall add rule name="Block IP Range In" dir=in action=block remoteip=192.168.1.10-192.168.1.50
+
+        txtOut.Text = ""
+
+        Dim zCmdout As String
+
+        'Dim zIterator As Integer
+
+        Dim zIpInput As String
+
+        For zIterator = 0 To lstInput.Items.Count - 1
+            Application.DoEvents()
+
+            zIpInput = zExtractFirst3IpSlots(lstInput.Items.Item(zIterator))
+
+            'range in an out commands
+            zCmdout = zCmdout & zR & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range In " & zIpInput & zQ & " dir=in action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255"
+            zCmdout = zCmdout & zR & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range Out " & zIpInput & zQ & " dir=out action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255"
+        Next
+
+        txtOut.Text = zCmdout
+
+        'deduplicate commands
+        zTextLinesToListbox(txtOut, lstUnique, 1)
+
+        zDeduplicateListBoxWithProgress(lstUnique, pbSaveLoad)
+
+        'move back to text out
+
+        Dim zTempCmdout As String
+
+        zTempCmdout = zListboxtoStringWithReturnWithProgress(lstUnique, pbSaveLoad)
+
+        txtOut.Text = zTempCmdout
+
+        lstUnique.Items.Clear()
+
+        zUpdateListboxCountLabels()
+
+        'save batch
+
+        'My.Computer.FileSystem.WriteAllText(zBpFn, "mode=1", False, System.Text.Encoding.ASCII)
+
+        If txtOut.Text = "" Then
+            MsgBox("nothing in output", vbSystemModal, "zBlocker")
+            Exit Sub
+        End If
+
+        Dim zFwBatch As String
+
+        zFwBatch = "c:\fwip\fw-block-in-out-range-full-input-list.bat"
+
+        Dim zFwipDir As String
+        zFwipDir = "c:\fwip\"
+
+        If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+            zFwipDir = "c:\fwip\"
+            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+                My.Computer.FileSystem.CreateDirectory(zFwipDir)
+            End If
+        End If
+
+        'adding a test pause to the batch file
+        txtOut.Text = "pause" & zR & txtOut.Text
+
+        'just overwrite
+        My.Computer.FileSystem.WriteAllText(zFwBatch, txtOut.Text, False, System.Text.Encoding.ASCII)
+
+        'zOpenWindowsDirectoryInExplorer(zBatchPath, "fw-block-in-out-range-full-list.bat")
+
+        'Process.Start("c:\fwip\fw-block-in-out-range-full-input-list.bat")
+
+        zStartBatchFileAsAdmin(zFwBatch)
+
     End Sub
 End Class
 

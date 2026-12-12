@@ -84,6 +84,7 @@ Partial Class frmZBlocker
         btAddToInput = New Button()
         btFilterWireSharkEndpointDumpCSV = New Button()
         btGetUnique = New Button()
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld = New Button()
         SuspendLayout()
         ' 
         ' lstInput
@@ -740,6 +741,17 @@ Partial Class frmZBlocker
         btGetUnique.Text = "Get Unique"
         btGetUnique.UseVisualStyleBackColor = False
         ' 
+        ' btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld
+        ' 
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.BackColor = Color.Black
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.ForeColor = Color.LimeGreen
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.Location = New Point(12, 786)
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.Name = "btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld"
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.Size = New Size(240, 56)
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.TabIndex = 64
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.Text = "FWEPDCSVGRIIPSBRB"
+        btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld.UseVisualStyleBackColor = False
+        ' 
         ' frmZBlocker
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
@@ -747,6 +759,7 @@ Partial Class frmZBlocker
         AutoScroll = True
         BackColor = Color.Black
         ClientSize = New Size(823, 854)
+        Controls.Add(btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld)
         Controls.Add(btGetUnique)
         Controls.Add(btFilterWireSharkEndpointDumpCSV)
         Controls.Add(btAddToInput)
@@ -877,5 +890,6 @@ Partial Class frmZBlocker
     Friend WithEvents btAddToInput As Button
     Friend WithEvents btFilterWireSharkEndpointDumpCSV As Button
     Friend WithEvents btGetUnique As Button
+    Friend WithEvents btFilterWirsharkEndpointDumpCSVGetUniqueGenRunBatAddToOld As Button
 
 End Class

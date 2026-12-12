@@ -16,7 +16,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("zBlocker"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+70f9b10b971c6eb4ca508432c325d0c119b9b273"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+784160f73ad7950b1c02e069de5b8a868350c4eb"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("zBlocker"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("zBlocker"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _
