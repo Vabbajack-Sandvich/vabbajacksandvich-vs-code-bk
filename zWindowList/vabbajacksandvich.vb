@@ -8059,6 +8059,31 @@ Module vabbajacksandvich
 
     End Function
 
+    Public Sub zStartBatchFileAsAdmin(zsbfaaInputBatchPath As String, Optional zKeepOpen As Integer = 0)
+        If zsbfaaInputBatchPath = "" Then Exit Sub
+        If File.Exists(zsbfaaInputBatchPath) = False Then Exit Sub
+        Dim zExtention = Path.GetExtension(zsbfaaInputBatchPath)
+        If zExtention <> LCase(".bat") Then Exit Sub
+        Dim zKeepOpenStr As String
+        'zkeep open
+        '0 - default - close
+        '1 - keep open
+        If zKeepOpen = 0 Then
+            zKeepOpenStr = "/c"
+        Else
+            zKeepOpenStr = "/k"
+        End If
+        '.Arguments = "/k ""C:\Path\To\YourScript.bat""", ' Use /k to keep open, /c to close
+        Dim psi As New ProcessStartInfo() With {
+        .FileName = "cmd.exe",
+        .Arguments = "" & zKeepOpenStr & " """ & zsbfaaInputBatchPath & """",
+        .UseShellExecute = True,
+        .Verb = "runas"
+        }
+
+        Process.Start(psi)
+
+    End Sub
 
 
     '==================================================================================================

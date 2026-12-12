@@ -240,11 +240,11 @@
     End Sub
 
     Public zFrmMainDefWidth As Integer = 841
-    Public zFrmMainDefHeight As Integer = 853
+    Public zFrmMainDefHeight As Integer = 901
     Public zFrmMainMaxWidth As Integer = 841
-    Public zFrmMainMaxHeight As Integer = 853
+    Public zFrmMainMaxHeight As Integer = 901
     'frmMain default size
-    '841, 853
+    '841, 901
     '
     Public Sub zFrmMainSetDefaultSize()
         Me.Width = zFrmMainDefWidth
@@ -994,8 +994,7 @@
         'just overwrite
         My.Computer.FileSystem.WriteAllText(zFwBatch, txtOut.Text, False, System.Text.Encoding.ASCII)
 
-        zOpenWindowsDirectoryInExplorer(zBatchPath, "fw-block-in-out-range-full-list.bat")
-
+        'zOpenWindowsDirectoryInExplorer(zBatchPath, "fw-block-in-out-range-full-list.bat")
 
     End Sub
 
@@ -1091,6 +1090,142 @@
         zAddOneListboxToAnotherWithProgress(lstInput, lstOld, pbSaveLoad)
         zDeduplicateListBox(lstOld)
         zUpdateListboxCountLabels()
+    End Sub
+
+    Private Sub btGenerateRangeFromAllInputIPThenRunBAT_Click(sender As Object, e As EventArgs) Handles btGenerateRangeFromAllInputIPThenRunBAT.Click
+
+        '2026-12-11-23-25-46-PM
+        'modding this to just iterate through the input list
+
+        If lstInput.Items.Count = 0 Then
+            MsgBox("no items in input box")
+            Exit Sub
+        End If
+
+
+        '2026-12-11-12-42-49-PM
+        'zCheckIPFormat() test
+        'txtGenerateRange.Text = zCheckIPFormat(txtGenerateRange.Text)
+        'Exit Sub
+
+        '2026-12-11-12-00-45-PM
+        'this checks the text box for a properly formated ip
+        'then extracts the first 3 stots
+        'then generates a netsh command for ranges
+
+        'netsh advfirewall firewall add rule name="Block IP Range In" dir=in action=block remoteip=192.168.1.10-192.168.1.50
+
+        txtOut.Text = ""
+
+        'Dim zIpInput As String
+        'zIpInput = txtGenerateRange.Text
+        'zIpInput = zExtractFirst3IpSlots(zIpInput)
+        '
+        'If zIpInput = "" Then
+        '    'nothing in textbox use the selected index from the input list
+        '    If lstInput.Items.Count <> 0 Then
+        '        If lstInput.SelectedIndex <> -1 Then
+        '            zIpInput = zExtractFirst3IpSlots(lstInput.Items.Item(lstInput.SelectedIndex))
+        '            If zIpInput = "" Then
+        '                'the input list was fucked up too somehow
+        '                MsgBox("invalid format or no input." & zR & "input in to text box next to button or click an entry from input box")
+        '                txtGenerateRange.Text = zIpInput
+        '                Exit Sub
+        '            End If
+        '        Else
+        '            MsgBox("invalid format or no input." & zR & "input in to text box next to button or click an entry from input box")
+        '            txtGenerateRange.Text = zIpInput
+        '            Exit Sub
+        '        End If
+        '    Else
+        '        MsgBox("invalid format or no input." & zR & "input in to text box next to button or click an entry from input box")
+        '        txtGenerateRange.Text = zIpInput
+        '        Exit Sub
+        '    End If
+        'End If
+        '
+        'txtGenerateRange.Text = zIpInput
+
+        Dim zCmdout As String
+
+        Dim zIterator As Integer
+
+        Dim zIpInput As String
+
+
+
+        For zIterator = 0 To lstInput.Items.Count - 1
+            Application.DoEvents()
+
+            zIpInput = zExtractFirst3IpSlots(lstInput.Items.Item(zIterator))
+
+            'range in an out commands
+            zCmdout = zCmdout & zR & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range In " & zIpInput & zQ & " dir=in action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255"
+            zCmdout = zCmdout & zR & "netsh advfirewall firewall add rule name=" & zQ & "---- Block IP Range Out " & zIpInput & zQ & " dir=out action=block remoteip=" & zIpInput & "0" & "-" & zIpInput & "255"
+        Next
+
+        txtOut.Text = zCmdout
+
+        'deduplicate commands
+        zTextLinesToListbox(txtOut, lstUnique, 1)
+
+        zDeduplicateListBoxWithProgress(lstUnique, pbSaveLoad)
+
+        'move back to text out
+
+        Dim zTempCmdout As String
+
+        zTempCmdout = zListboxtoStringWithReturnWithProgress(lstUnique, pbSaveLoad)
+
+        txtOut.Text = zTempCmdout
+
+        lstUnique.Items.Clear()
+
+        zUpdateListboxCountLabels()
+
+        'save batch
+
+        'My.Computer.FileSystem.WriteAllText(zBpFn, "mode=1", False, System.Text.Encoding.ASCII)
+
+        If txtOut.Text = "" Then
+            MsgBox("nothing in output", vbSystemModal, "zBlocker")
+            Exit Sub
+        End If
+
+        Dim zFwBatch As String
+
+        zFwBatch = "c:\fwip\fw-block-in-out-range-full-input-list.bat"
+
+        Dim zFwipDir As String
+        zFwipDir = "c:\fwip\"
+
+        If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+            zFwipDir = "c:\fwip\"
+            If My.Computer.FileSystem.DirectoryExists(zFwipDir) = False Then
+                My.Computer.FileSystem.CreateDirectory(zFwipDir)
+            End If
+        End If
+
+        'adding a test pause to the batch file
+        txtOut.Text = "pause" & zR & txtOut.Text
+
+        'just overwrite
+        My.Computer.FileSystem.WriteAllText(zFwBatch, txtOut.Text, False, System.Text.Encoding.ASCII)
+
+        'zOpenWindowsDirectoryInExplorer(zBatchPath, "fw-block-in-out-range-full-list.bat")
+
+        'Process.Start("c:\fwip\fw-block-in-out-range-full-input-list.bat")
+
+        zStartBatchFileAsAdmin(zFwBatch)
+
+    End Sub
+
+    Private Sub btAddToInput_Click(sender As Object, e As EventArgs) Handles btAddToInput.Click
+        If lstUnique.Items.Count = 0 Then Exit Sub
+        zAddOneListboxToAnotherWithProgress(lstUnique, lstInput, pbSaveLoad)
+        zDeduplicateListBox(lstInput)
+        zUpdateListboxCountLabels()
+        lstUnique.Items.Clear()
     End Sub
 End Class
 

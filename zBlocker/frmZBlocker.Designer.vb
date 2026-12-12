@@ -80,6 +80,8 @@ Partial Class frmZBlocker
         btConvertOldListToBaseIP = New Button()
         btGenerateRangeCommandsAndSaveBatch = New Button()
         btAddToOld = New Button()
+        btGenerateRangeFromAllInputIPThenRunBAT = New Button()
+        btAddToInput = New Button()
         SuspendLayout()
         ' 
         ' lstInput
@@ -692,13 +694,37 @@ Partial Class frmZBlocker
         btAddToOld.Text = "Add To Old"
         btAddToOld.UseVisualStyleBackColor = False
         ' 
+        ' btGenerateRangeFromAllInputIPThenRunBAT
+        ' 
+        btGenerateRangeFromAllInputIPThenRunBAT.BackColor = Color.Black
+        btGenerateRangeFromAllInputIPThenRunBAT.ForeColor = Color.LimeGreen
+        btGenerateRangeFromAllInputIPThenRunBAT.Location = New Point(416, 786)
+        btGenerateRangeFromAllInputIPThenRunBAT.Name = "btGenerateRangeFromAllInputIPThenRunBAT"
+        btGenerateRangeFromAllInputIPThenRunBAT.Size = New Size(256, 56)
+        btGenerateRangeFromAllInputIPThenRunBAT.TabIndex = 60
+        btGenerateRangeFromAllInputIPThenRunBAT.Text = "Generate Range From All Input IP And Save Batch Then Run BAT"
+        btGenerateRangeFromAllInputIPThenRunBAT.UseVisualStyleBackColor = False
+        ' 
+        ' btAddToInput
+        ' 
+        btAddToInput.BackColor = Color.Black
+        btAddToInput.ForeColor = Color.LimeGreen
+        btAddToInput.Location = New Point(472, 685)
+        btAddToInput.Name = "btAddToInput"
+        btAddToInput.Size = New Size(107, 33)
+        btAddToInput.TabIndex = 61
+        btAddToInput.Text = "Add To Input"
+        btAddToInput.UseVisualStyleBackColor = False
+        ' 
         ' frmZBlocker
         ' 
         AutoScaleDimensions = New SizeF(8F, 20F)
         AutoScaleMode = AutoScaleMode.Font
         AutoScroll = True
         BackColor = Color.Black
-        ClientSize = New Size(823, 806)
+        ClientSize = New Size(823, 854)
+        Controls.Add(btAddToInput)
+        Controls.Add(btGenerateRangeFromAllInputIPThenRunBAT)
         Controls.Add(btAddToOld)
         Controls.Add(btGenerateRangeCommandsAndSaveBatch)
         Controls.Add(btConvertOldListToBaseIP)
@@ -821,5 +847,7 @@ Partial Class frmZBlocker
     Friend WithEvents btConvertOldListToBaseIP As Button
     Private WithEvents btGenerateRangeCommandsAndSaveBatch As Button
     Friend WithEvents btAddToOld As Button
+    Friend WithEvents btGenerateRangeFromAllInputIPThenRunBAT As Button
+    Friend WithEvents btAddToInput As Button
 
 End Class
