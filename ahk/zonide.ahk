@@ -6658,6 +6658,17 @@ return zdet
 
 ;=====================================================================
 
+;2026-12-11-20-37-24-PM
+;adding zgetpath
+;zgp(zgpath)
+zgp(zgpath)
+{
+	SplitPath(zgpath, &fileName, &dir, &ext, &nameNoExt, &drive)
+
+return dir
+}
+;=====================================================================
+
 ;this checks the names and files
 ;to see if they exist
 
@@ -7816,6 +7827,7 @@ zfilelisttom3u()
 	;zfl2("D:\vc", "*.mp4", "D:\vc")
 	;zftl2(zfilem3ubox1.value, zfilem3ubox2.value, zfilem3ubox3.value)
 	;zftl2(zfilelisttom3usearchpath, zfilelisttom3usearchstring, zfilelisttom3uzfilelistoutputpath)
+	
 	zftl2m3u(zfilelisttom3usearchpath, zfilelisttom3usearchstring, zfilelisttom3uzfilelistoutputpath)
 	suspend 1
 	return
@@ -8441,6 +8453,22 @@ zffm()
 
 zwf(zwfpath, zwfstr)
 {
+	;2026-12-11-20-22-12-PM
+	;adding path check
+	;to see if path exists
+	;adding zwmsg for toggle
+	;message error
+	
+	ztpath := zgp(zwfpath)
+	zdircheck := zde(ztpath)
+	
+	if (zdircheck = "") {
+		;zwmsg("zwf - write file - path doesnt exist")
+		;zde already has a msgbox
+		;msgbox("zwfpath - " zwfpath)
+		return
+	}
+	
 	;msgbox "zwf - zwfpath - " zwfpath " - zwfstr - " zwfstr
 	if (zwfpath = "") {
 		;msgbox "zwfpath error"
