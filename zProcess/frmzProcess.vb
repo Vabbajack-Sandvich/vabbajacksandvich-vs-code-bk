@@ -269,6 +269,10 @@ zErrorHandler:
         'BITS
         'AJRouter
 
+        '2026-12-16-17-06-29-PM
+        'testing this
+        'WpnService
+
         'clear lists
         lstProcessKillList.Items.Clear()
         lstServiceKillList.Items.Clear()
@@ -417,6 +421,12 @@ zErrorHandler:
         'dont need this shit
         'QWAVE
         lstServiceKillList.Items.Add("QWAVE")
+
+        '2026-12-16-17-06-29-PM
+        'testing this
+        'WpnService
+        lstServiceKillList.Items.Add("WpnService")
+
 
     End Sub
 

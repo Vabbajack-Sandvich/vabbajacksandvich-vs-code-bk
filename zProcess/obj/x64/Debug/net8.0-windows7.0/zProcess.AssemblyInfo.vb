@@ -16,7 +16,7 @@ Imports System.Reflection
 <Assembly: System.Reflection.AssemblyCompanyAttribute("zProcess"),  _
  Assembly: System.Reflection.AssemblyConfigurationAttribute("Debug"),  _
  Assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0"),  _
- Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+464368c435cc64dc1e4708073354bd5e2a81562c"),  _
+ Assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9ba5856a53891d14f7009d94f3293b489f70692b"),  _
  Assembly: System.Reflection.AssemblyProductAttribute("zProcess"),  _
  Assembly: System.Reflection.AssemblyTitleAttribute("zProcess"),  _
  Assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0"),  _
