@@ -1276,7 +1276,7 @@
 
         '2026-12-12-12-31-03-PM
         'added wireshark ip endpoint dump csv pattern search
-        zFilterIPWiresharkEndpointDumpCSV(txtInput.Text, lstInput, 1)
+        zFilterIPWiresharkEndpointDumpCSV(txtInput.Text, lstInput, 0)
 
         zDeduplicateListBoxWithProgress(lstInput, pbSaveLoad)
 
