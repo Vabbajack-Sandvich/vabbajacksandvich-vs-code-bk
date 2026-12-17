@@ -357,29 +357,9 @@ zErrorHandler:
         '============================================
         'services
         '============================================
-        '2026-07-04-19-42-03-PM
-        'jhi_service
-        '2026-07-04-19-42-38-PM
-        'aright that works
-        lstServiceKillList.Items.Add("jhi_service")
         '============================================
 
         lstServiceKillList.Items.Add("McpManagementService")
-        'apparently something is updating these services somehow
-        'OneSyncSvc_6243a
-        'changed to
-        'OneSyncSvc_642c3
-        'overnight since the last restart
-        'i knew there was some other shit going on in the background
-        'easiest thing to do for now is just comment out the list entries
-        'because they all have the dll renamed so they cant start anyway
-        'going to have to add a fuzzy scanner for the prefix that updates
-        'based on whatever new suffix there is
-        'lstServiceKillList.Items.Add("OneSyncSvc_6243a")
-        'lstServiceKillList.Items.Add("DevicesFlowUserSvc_6243a")
-        'lstServiceKillList.Items.Add("DevicePickerUserSvc_6243a")
-        'lstServiceKillList.Items.Add("cbdhsvc_6243a")
-        'lstServiceKillList.Items.Add("CaptureService_6243a")
         lstServiceKillList.Items.Add("wuauserv")
         lstServiceKillList.Items.Add("WinRM")
         lstServiceKillList.Items.Add("WaaSMedicSvc")
@@ -400,6 +380,15 @@ zErrorHandler:
         lstServiceKillList.Items.Add("RasMan")
         lstServiceKillList.Items.Add("RasAuto")
         lstServiceKillList.Items.Add("PushToInstall")
+
+        'IPsec Policy Agent
+        'Internet Protocol security (IPsec) supports network-level peer authentication,
+        'data origin authentication, data integrity, data confidentiality (encryption),
+        'and replay protection.  This service enforces IPsec policies created through
+        'the IP Security Policies snap-in or the command-line tool "netsh ipsec".
+        'If you stop this service, you may experience network connectivity issues
+        'if your policy requires that connections use IPsec.  Also,remote management
+        'of Windows Defender Firewall is not available when this service is stopped.
         lstServiceKillList.Items.Add("PolicyAgent")
         lstServiceKillList.Items.Add("MapsBroker")
         lstServiceKillList.Items.Add("lmhosts")
@@ -426,6 +415,121 @@ zErrorHandler:
         'testing this
         'WpnService
         lstServiceKillList.Items.Add("WpnService")
+
+        '2026-12-16-22-35-52-PM
+        'testing this
+        'wlidsvc
+        lstServiceKillList.Items.Add("wlidsvc")
+
+        '2026-12-16-22-40-08-PM
+        'Distributed Link Tracking Client
+        'Maintains links between NTFS files within a computer or across computers in a network.
+        'TrkWks
+        lstServiceKillList.Items.Add("TrkWks")
+
+        '2026-12-16-22-41-39-PM
+        'Provides support for Windows Virtual Networks.
+        'Host Network Service
+        'hns
+        lstServiceKillList.Items.Add("hns")
+
+        '2026-12-16-22-44-07-PM
+        'intel stuff
+        'shouldnt need any of this to run games or display fucking windows
+        'wtf is this shit
+
+        'Intel(R) Content Protection HDCP Service
+        'Intel(R) Content Protection HDCP Service - enables communication with Content Protection HDCP HW
+        'cplspcon
+        lstServiceKillList.Items.Add("cplspcon")
+
+        'Intel(R) Content Protection HECI Service
+        'Intel(R) Content Protection HECI Service - enables communication with the Content Protection FW
+        'cphs
+        lstServiceKillList.Items.Add("cphs")
+
+        '2026-07-04-19-42-03-PM
+        'jhi_service
+        'Intel(R) Dynamic Application Loader Host Interface Service
+        'Intel(R) Dynamic Application Loader Host Interface Service - Allows applications to access the local Intel (R) DAL
+        lstServiceKillList.Items.Add("jhi_service")
+
+        'Intel(R) Graphics Command Center Service
+        'Service for Intel(R) Graphics Command Center
+        'igccservice
+        lstServiceKillList.Items.Add("igccservice")
+
+        'might have to turn this off / back on when needed
+        'Intel(R) HD Graphics Control Panel Service
+        'Service for Intel(R) HD Graphics Control Panel
+        'igfxCUIService2.0.0.0
+        lstServiceKillList.Items.Add("igfxCUIService2.0.0.0")
+
+        'Intel(R) Management and Security Application Local Management Service
+        'Intel(R) Management and Security Application Local Management Service - Provides OS-related Intel(R) ME functionality.
+        'LMS
+        lstServiceKillList.Items.Add("LMS")
+
+        'Version: 1.71.99.0
+        'Intel(R) TPM Provisioning Service
+        'Intel(R) TPM Provisioning Service
+        lstServiceKillList.Items.Add("Intel(R) TPM Provisioning Service")
+
+        'killer network junk
+        'has been running
+        'not sure if it helps anything
+        'turning it off shouldnt hurt and free up resources
+        'especially if it doesnt actually make anything any faster
+
+        'Killer Analytics Service
+        lstServiceKillList.Items.Add("Killer Analytics Service")
+
+        'Killer Dynamic Bandwidth Management
+        'This service dynamically manages bandwidth settings based on detection of internet traffic congestion.
+        'KNDBWM
+        lstServiceKillList.Items.Add("KNDBWM")
+
+        'Killer Network Service provides the Killer software functionality
+        'Killer Network Service
+        lstServiceKillList.Items.Add("Killer Network Service")
+
+        'Offers Wifi related suggestions to the Killer Network Service
+        'Killer Wifi Optimization Service
+        lstServiceKillList.Items.Add("Killer Wifi Optimization Service")
+
+        'msi junk
+        'dont think i need this running
+        'both have no description
+
+        'Micro Star SCM
+        lstServiceKillList.Items.Add("Micro Star SCM")
+        'MSI Foundation Service
+        lstServiceKillList.Items.Add("MSI Foundation Service")
+
+        'trying to turn these nvidia things off too
+
+        'NVIDIA Display Container LS
+        'Container service for NVIDIA root features
+        'NVDisplay.ContainerLocalSystem
+        lstServiceKillList.Items.Add("NVDisplay.ContainerLocalSystem")
+
+        'NVIDIA FrameView SDK service
+        'FvSvc
+        lstServiceKillList.Items.Add("FvSvc")
+
+        'NVIDIA LocalSystem Container
+        'Container service for NVIDIA root features
+        'NvContainerLocalSystem
+        lstServiceKillList.Items.Add("NvContainerLocalSystem")
+
+        'testing this
+        'Supports file, print, and named-pipe sharing over the network
+        'for this computer. If this service is stopped, these functions
+        'will be unavailable. If this service is disabled, any services
+        'that explicitly depend on it will fail to start.
+        'Server
+        'LanmanServer
+        lstServiceKillList.Items.Add("LanmanServer")
 
 
     End Sub
