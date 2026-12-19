@@ -502,9 +502,9 @@ zErrorHandler:
         'both have no description
 
         'Micro Star SCM
-        lstServiceKillList.Items.Add("Micro Star SCM")
+        'lstServiceKillList.Items.Add("Micro Star SCM")
         'MSI Foundation Service
-        lstServiceKillList.Items.Add("MSI Foundation Service")
+        'lstServiceKillList.Items.Add("MSI Foundation Service")
 
         'trying to turn these nvidia things off too
 
