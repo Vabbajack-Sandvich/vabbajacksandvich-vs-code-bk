@@ -6,7 +6,9 @@ rem environment variables
 rem makes it easy to do windows key r
 rem then type m and hit enter
 
-explorer "C:\zonide\non-zip\music"
+rem explorer "C:\zonide\non-zip\music"
+rem C:\zonide\zip\CODE\vabbajacksandvich-code-non-repo-bk\music
+explorer "C:\zonide\zip\CODE\vabbajacksandvich-code-non-repo-bk\music"
 explorer "C:\zonide\non-zip\2"
 explorer "C:\"
 explorer "C:\vc"
