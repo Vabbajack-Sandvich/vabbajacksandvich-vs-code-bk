@@ -3508,6 +3508,8 @@ SetKeyDelay 25, 10
 
 CoordMode("mouse", "Screen")
 
+SetMouseDelay 200, "play"
+
 ;suspend on startup
 ;since i added it to startup programs
 ;with task manager at logon
@@ -4696,7 +4698,7 @@ global zmsg := 0
 ;global zsfx := 1
 global zsfx := 0
 
-;this turns off the control shift m button in hardcode
+;this turns off the control shift m button in code
 ;the control shift m button is used for copying the current
 ;mouse x and y to the clip board for pasting
 ;1 = on
@@ -6121,6 +6123,60 @@ zclickwin(ytxw, ytyw, zyttw, zwinw)
 	if not (zythwndw = 0) {
 		click ytxw, ytyw
 		sleep zyttw
+	}
+	else {
+		zwmsg("window title not found - " zwinw)
+	}
+return
+}
+
+;=====================================================================
+
+;left click specified sleep time
+;also does a specific window check based
+;on the zwin input
+;2026-12-22-18-29-09-PM
+;version 2
+;this manually clicks up and down
+;using a second wait value
+;it also manually moves the mouse
+;click doesnt seem to like to work with
+;7 days to die
+
+zclickwin2(ytxw, ytyw, zyttw, zyttw2, zwinw)
+{
+	if (ytxw = "") {
+		return
+	}
+	if (ytyw = "") {
+		return
+	}
+	if (zyttw = "") {
+		return
+	}
+	if (zyttw2 = "") {
+		return
+	}
+	if (zwinw = "") {
+		return
+	}
+	
+	zythwndw := WinActive(zwinw)
+	if not (zythwndw = 0) {
+		;click ytxw, ytyw
+		mousemove(ytxw, ytyw, 0)
+		sleep 100
+		;Click "Down"
+		send "{click}"
+		sleep zyttw2
+		Click "Up"
+		sleep zyttw
+		
+		;sleep 200
+		;mouseclick("left", ytxw, ytyw, 1, 200, "down")
+		;sleep zyttw2
+		;mouseclick("left", ytxw, ytyw, 1, 200, "up")
+		;sleep zyttw
 	}
 	else {
 		zwmsg("window title not found - " zwinw)
@@ -8889,6 +8945,100 @@ return
 
 ;=====================================================================
 
+;2026-12-22-18-01-00-PM
+;mouse cursor - x - 1436 - y - 573
+;7 days to die
+;fill stack button location
+;1600x900
+;exclusive fullscreen
+;just player window
+;wrong one?
+;mouse cursor - x - 1418 - y - 556
+;with a large box open
+;mouse cursor - x - 1535 - y - 552
+;this function is a macro to:
+;click the 7 days to die quick stack button
+;in the players inventory one time
+;set the mouse to the location
+;send a mouse1 down
+;wait
+;send a mouse1 up
+
+;zclickwin(ytxw, ytyw, zyttw, zwinw)
+;Click "Down"
+;Click "Up"
+
+z7daysquickstackmacro()
+{
+	;1600x900 location
+	;player quick stack button
+	;with container open
+	;mouse cursor - x - 1535 - y - 552
+	;zclickwin(1535, 552, 100, "7 Days To Die")
+	zclickwin2(1535, 552, 200, 100, "7 Days To Die")
+	return
+}
+
+
+;=====================================================================
+
+z7daysquickstackmacrox2()
+{
+	;1600x900 location
+	;player quick stack button
+	;with container open
+	;mouse cursor - x - 1535 - y - 552
+	;zclickwin(1535, 552, 100, "7 Days To Die")
+	zclickwin2(1535, 552, 100, 100, "7 Days To Die")
+	zclickwin2(1535, 552, 500, 100, "7 Days To Die")
+	return
+}
+
+;=====================================================================
+
+z7dayscontainersortmacro()
+{
+	;1600x900 location
+	;container sort button
+	;mouse cursor - x - 857 - y - 131
+	;zclickwin(857, 131, 500, "7 Days To Die")
+	zclickwin2(857, 131, 500, 500, "7 Days To Die")
+	return
+}
+
+
+;=====================================================================
+
+z7daysplayersortmacro()
+{
+	;1600x900 location
+	;player sort button
+	;mouse cursor - x - 1493 - y - 554
+	;zclickwin(1493, 554, 500, "7 Days To Die")
+	zclickwin2(1493, 554, 500, 500, "7 Days To Die")
+	return
+}
+
+
+;=====================================================================
+
+;2026-12-22-18-13-28-PM
+;7 days to die
+;expects inventory to be open
+;quick stack twice
+;sort inventory for container and player
+
+z7daystodiestackandsortmacro()
+{
+;double clicks 7 days to die quick stack button
+z7daysquickstackmacrox2()
+z7dayscontainersortmacro()
+z7daysplayersortmacro()
+return
+}
+
+;=====================================================================
+
 ;end of functions
 ;=====================================================================
 
@@ -9687,15 +9837,17 @@ return
 ;open mspaint
 ;2026-06-09-21-56-31-PM
 ;changing to zopenmusicfolder()
+;2026-12-22-18-04-30-PM
+;disabling this for now
 ;control M
-$^m::
-{
-;zopenmspaint()
-;zfMouseSpeedToggle()
-zopenmusicfolder()
-suspend 1
-return
-}
+;$^m::
+;{
+;;zopenmspaint()
+;;zfMouseSpeedToggle()
+;zopenmusicfolder()
+;suspend 1
+;return
+;}
 
 
 ;=====================================================================
@@ -9766,6 +9918,21 @@ return
 $^o::
 {
 ;zdeczindex2()
+return
+}
+
+;=====================================================================
+
+;2026-12-22-18-13-28-PM
+;7 days to die
+;expects inventory to be open
+;quick stack twice
+;sort inventory for container and player
+
+;just q
+$q::
+{
+z7daystodiestackandsortmacro()
 return
 }
 

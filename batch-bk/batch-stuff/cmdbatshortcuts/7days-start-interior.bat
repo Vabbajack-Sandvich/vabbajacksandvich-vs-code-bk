@@ -8,7 +8,7 @@ rem C:\zonide\zip\CODE\vabbajacksandvich-code-non-repo-bk\junk\fwbk
 
 rem reg-fw-rules-2026-12-19-17-09-33-PM-7days-blocked-in-unblocked-out-only-7days.reg
 
-cd C:\zonide\zip\CODE\vabbajacksandvich-code-non-repo-bk\junk\bat
+rem cd C:\zonide\zip\CODE\vabbajacksandvich-code-non-repo-bk\junk\bat
 
 rem call bk-7days-noexplorer.bat
 
