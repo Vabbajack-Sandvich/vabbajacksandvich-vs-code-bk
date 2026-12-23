@@ -8968,14 +8968,21 @@ return
 ;Click "Down"
 ;Click "Up"
 
+;minibike sort button
+;mouse cursor - x - 934 - y - 96
+;minibike player inventory sort button
+;mouse cursor - x - 1567 - y - 557
+;minibike player inventory stack button
+;mouse cursor - x - 1614 - y - 552
+
+
 z7daysquickstackmacro()
 {
 	;1600x900 location
 	;player quick stack button
 	;with container open
 	;mouse cursor - x - 1535 - y - 552
-	;zclickwin(1535, 552, 100, "7 Days To Die")
-	zclickwin2(1535, 552, 200, 100, "7 Days To Die")
+	zclickwin2(1535, 552, 500, 500, "7 Days To Die")
 	return
 }
 
@@ -8988,7 +8995,6 @@ z7daysquickstackmacrox2()
 	;player quick stack button
 	;with container open
 	;mouse cursor - x - 1535 - y - 552
-	;zclickwin(1535, 552, 100, "7 Days To Die")
 	zclickwin2(1535, 552, 100, 100, "7 Days To Die")
 	zclickwin2(1535, 552, 500, 100, "7 Days To Die")
 	return
@@ -9001,7 +9007,6 @@ z7dayscontainersortmacro()
 	;1600x900 location
 	;container sort button
 	;mouse cursor - x - 857 - y - 131
-	;zclickwin(857, 131, 500, "7 Days To Die")
 	zclickwin2(857, 131, 500, 500, "7 Days To Die")
 	return
 }
@@ -9014,10 +9019,71 @@ z7daysplayersortmacro()
 	;1600x900 location
 	;player sort button
 	;mouse cursor - x - 1493 - y - 554
-	;zclickwin(1493, 554, 500, "7 Days To Die")
 	zclickwin2(1493, 554, 500, 500, "7 Days To Die")
 	return
 }
+
+
+z7dayssortmacrominibike()
+{
+	;1600x900 location
+	;minibike sort button
+	;mouse cursor - x - 934 - y - 96
+	zclickwin2(934, 96, 500, 500, "7 Days To Die")
+	return
+}
+
+
+z7daysplayersortmacrominibike()
+{
+	;1600x900 location
+	;minibike player inventory sort button
+	;mouse cursor - x - 1567 - y - 557
+	zclickwin2(1567, 557, 500, 500, "7 Days To Die")
+	return
+}
+
+
+
+z7daysquickstackmacrominibike()
+{
+	;1600x900 location
+	;player quick stack button
+	;minibike player inventory stack button
+	;mouse cursor - x - 1614 - y - 552
+	zclickwin2(1614, 552, 500, 500, "7 Days To Die")
+	return
+}
+
+z7daysquickstackplayermacrominibikex2()
+{
+	;1600x900 location
+	;player quick stack button
+	;minibike player inventory stack button
+	;mouse cursor - x - 1614 - y - 552
+	zclickwin2(1614, 552, 100, 100, "7 Days To Die")
+	zclickwin2(1614, 552, 500, 100, "7 Days To Die")
+	return
+}
+
+;=====================================================================
+
+;2026-12-23-03-57-15-AM
+;7 days to die
+;minibike version
+;expects inventory to be open
+;quick stack twice
+;sort inventory for container and player
+
+z7daystodiestackandsortmacrominibike()
+{
+;double clicks 7 days to die quick stack button
+z7daysquickstackplayermacrominibikex2()
+z7dayssortmacrominibike()
+z7daysplayersortmacrominibike()
+return
+}
+
 
 
 ;=====================================================================
@@ -10051,10 +10117,15 @@ return
 ;this adds That lines[zindex] is a Spy!
 ;10-18-2025-making this add the time and date to the clipboard
 
+;2026-12-23-04-01-51-AM
+;setting this to the
+;7 days to die minibike sort macro
+
 ;control T
 $^t::
 {
 ;zsendlineitemisaspy()
+z7daystodiestackandsortmacrominibike()
 return
 }
 
