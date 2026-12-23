@@ -9923,22 +9923,6 @@ return
 
 ;=====================================================================
 
-;2026-12-22-18-13-28-PM
-;7 days to die
-;expects inventory to be open
-;quick stack twice
-;sort inventory for container and player
-
-;just q
-$q::
-{
-z7daystodiestackandsortmacro()
-return
-}
-
-
-;=====================================================================
-
 ;this plays the quack sound
 
 ;control shift Q
@@ -10037,6 +10021,22 @@ $^+s::
 {
 ;ztf2sayrandhex()
 ;zssltoggle()
+return
+}
+
+
+;=====================================================================
+
+;2026-12-22-18-13-28-PM
+;7 days to die
+;expects inventory to be open
+;quick stack twice
+;sort inventory for container and player
+
+;shift t
+$+t::
+{
+z7daystodiestackandsortmacro()
 return
 }
 
