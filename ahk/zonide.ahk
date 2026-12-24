@@ -10104,6 +10104,7 @@ return
 $+t::
 {
 z7daystodiestackandsortmacro()
+send "{shift up}"
 return
 }
 
@@ -10126,6 +10127,9 @@ $^t::
 {
 ;zsendlineitemisaspy()
 z7daystodiestackandsortmacrominibike()
+;control gets stuck without this
+;accidently hit other hot keys after
+send "{ctrl up}"
 return
 }
 
