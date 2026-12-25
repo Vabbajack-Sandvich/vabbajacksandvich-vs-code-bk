@@ -3533,6 +3533,10 @@ global zsettings := []
 zwritedefaultcfg()
 {
 global zdefsettingsfile
+	;zsettings[1] := 1
+	;zsettings[2] := 0
+	;zsfx := 1
+	;zmsg := 0
 	zfilewrite(zdefsettingsfile, "1`n0`n")
 }
 
@@ -3604,6 +3608,7 @@ global zmsg
 							;zsfx := zsettings[ztempnum]
 							;msgbox("zloadsettings - zsfx := zsettings[ztempnum]`n" zsfx " - " zsettings[ztempnum])
 							zsfx := integer(ztemptrim)
+							zsettings[ztempnum] := zsfx
 						}
 						else {
 							;file entry corrupted
@@ -3617,6 +3622,7 @@ global zmsg
 							;zmsg := zsettings[ztempnum]
 							;msgbox("zloadsettings - zmsg := zsettings[ztempnum]`n" zmsg " - " zsettings[ztempnum])
 							zmsg := integer(ztemptrim)
+							zsettings[ztempnum] := zmsg
 						}
 						else {
 							;file entry corrupted
@@ -3689,11 +3695,13 @@ global zmsg
 				{
 					case "1":
 						;zsfx
+						;msgbox("zsavesettings - zsfx - " zsfx)
 						zsettings[ztempnum] := zsfx
 						ztempoutstring := zsfx "`n"
 						;msgbox(ztempnum " - " ztempval)
 					case "2":
 						;zmsg
+						;msgbox("zsavesettings - zmsg - " zmsg)
 						zsettings[ztempnum] := zmsg
 						ztempoutstring := ztempoutstring zmsg "`n"
 						;msgbox(ztempnum " - " ztempval)
@@ -3704,8 +3712,7 @@ global zmsg
 				} ;end switch
 			} ;end for
 			;write file
-			;zfilewrite(zdefsettingsfile, ztempoutstring)
-			zwritedefaultcfg()
+			zfilewrite(zdefsettingsfile, ztempoutstring)
 		}
 		else {
 			;settings file there but nothing in it
