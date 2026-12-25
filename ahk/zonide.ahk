@@ -3297,19 +3297,45 @@
 ;=====================================================================
 
 
+;==================================
 ;global declarations
+;==================================
+;msg box verbosity
+global zmsg := 0
+
 ;main buffer for text
 global zbuf := ""
 ;lines array for loading name file
-global lines := []
+global zlines := []
 ;main index for names
 global zindex := ""
 ;second index for secondary number for name-# format output
 global zindex2 := ""
+;2026-12-24-19-35-58-PM
+;setting this to a global
+global zlinesinputfile := "C:\zonide\zonide-input.txt"
+
+;2026-12-24-19-31-44-PM
+;zloadfile
+;main buffer for text
+global lfzbuf := ""
+;lines array for loading name file
+global lfzlines := []
+;main index for names
+global lfzindex := ""
+;second index for secondary number for name-# format output
+;global lfzindex2 := ""
 ;msg box verbosity
-global zmsg := 0
+;global lfzmsg := 0
+;2026-12-24-19-35-58-PM
+;setting this to a global
+;this will use null as a default
+;global lfzlinesinputfile := "C:\zonide\zonide-input.txt"
+global lfzlinesinputfile := ""
+
 ;toggles new lines on some outputs
 global znl := 0
+
 ;toggles sound, 1 = on
 global zsfx := 1
 
@@ -3471,6 +3497,229 @@ global zgeneralemergencystop := 0
 ;this is for numfilter
 ;global znumfilter := ""
 
+
+;========================================
+;end globals
+;========================================
+
+;========================================
+;load settings
+;global settings from file
+;for persist through loading
+;doing this the laziest way possible
+;every line of the cfg file
+;pertains to a certain setting
+;that way the settings table
+;will always be whatever line
+;is whatever setting
+;then i dont have to take it apart
+;or reassemble the string, to get the value
+;to populate 2 tables
+;i would need a global table, with names
+;etc etc etc
+;this way its easy
+;========================================
+;default settings file path
+global zdefsettingsfile := "C:\zonide\zonide.cfg"
+global zsettings := []
+;========================================
+;load settings function
+;each line is its own setting
+;1 - on
+;0 - off
+;1 - play sounds on loading - 1 or 0
+;========================================
+
+zwritedefaultcfg()
+{
+global zdefsettingsfile
+	zfilewrite(zdefsettingsfile, "1`n0`n")
+}
+
+zloadsettings()
+{
+global zdefsettingsfile
+global zsettings
+global lfzlines
+global zsfx
+global zmsg
+
+	;if it doesnt exist, write it
+	;write the default settings
+	;for now its just the sound effect thing
+	if (zfileexists(zdefsettingsfile) = "") {
+		;msgbox("zloadlines - default file not found - " zlinesinputfile)
+		;write a blank file
+		msgbox("zloadsettings - no default config - writing one`nzdefsettingsfile - " zdefsettingsfile)
+		;zfilewrite(zdefsettingsfile, "1`n0`n")
+		zwritedefaultcfg()
+		return
+	}
+	else {
+		zfileopen(zdefsettingsfile)
+		zsettings := lfzlines
+		lfzlines := []
+		if (zsettings.length > 0) {
+			if (zsettings.length < 3) {
+				;expect a blank line on the end
+				;using cases to load and save should help to fix errors
+				;less than max amount of expected lines
+				msgbox("zloadsettings - cfg file not the right number of lines, rewriting")
+				;zfilewrite(zdefsettingsfile, "1`n0`n")
+				zwritedefaultcfg()
+				zsettings[1] := 1
+				zsettings[2] := 0
+			}
+			
+			if (zsettings.length > 3) {
+				;expect a blank line on the end
+				;using cases to load and save should help to fix errors
+				;less than max amount of expected lines
+				msgbox("zloadsettings - cfg file not the right number of lines, rewriting")
+				;zfilewrite(zdefsettingsfile, "1`n0`n")
+				zwritedefaultcfg()
+				zsettings[1] := 1
+				zsettings[2] := 0
+			}
+
+			;zsfx := zsettings[1]
+			;msgbox("zloadsettings - zsfx - " zsfx)
+			
+			;everything gets stored and loaded as strings
+			;the ones that need to be integers have to be converted
+			;the ones that dont like paths can stay strings
+			;you have to do the if tree search with strings
+			;skipping trying to determine if its a string or not
+			;or of it should be to figure out if its corrupted
+			;its easier to just check each one that
+			;i know should be an integer
+			
+			for ztempnum, ztempval in zsettings {
+			ztemptrim := trim(zsettings[ztempnum], "`r`n")
+				switch ztempnum
+				{
+					case "1":
+						;zsfx
+						if (ztemptrim = "0" or ztemptrim = "1") {
+							;zsfx := zsettings[ztempnum]
+							;msgbox("zloadsettings - zsfx := zsettings[ztempnum]`n" zsfx " - " zsettings[ztempnum])
+							zsfx := integer(ztemptrim)
+						}
+						else {
+							;file entry corrupted
+							msgbox ("zloadsettings - corrupted entry`nztempnum - " ztempnum "`nzsfx - " zsfx "`nzsettings[ztempnum] - " zsettings[ztempnum] "`nztemptrim - " ztemptrim)
+							zsfx := 1
+							zsettings[ztempnum] := 1
+						}
+					case "2":
+						;zmsg
+						if (ztemptrim = "0" or ztemptrim = "1") {
+							;zmsg := zsettings[ztempnum]
+							;msgbox("zloadsettings - zmsg := zsettings[ztempnum]`n" zmsg " - " zsettings[ztempnum])
+							zmsg := integer(ztemptrim)
+						}
+						else {
+							;file entry corrupted
+							msgbox ("zloadsettings - corrupted entry`nztempnum - " ztempnum "`nzmsg - " zmsg "`nzsettings[ztempnum] - " zsettings[ztempnum] "`nztemptrim - " ztemptrim)
+							zmsg := 0
+							zsettings[ztempnum] := 0
+						}
+					default:
+						;reset everything else
+						;while also ignoring trying to load or save
+						zsettings[ztempnum] := ""
+				} ;end switch
+			} ;end for
+			;startup message test
+			zwmsg("zmsg start up - " zmsg)
+		}
+		else {
+			;settings file there but nothing in it
+			msgbox("zloadsettings - corrupted default config - writing new one`nzdefsettingsfile - " zdefsettingsfile)		
+			;zfilewrite(zdefsettingsfile, "1`n0`n")
+			zwritedefaultcfg()
+		}
+	}
+
+return
+}
+
+;===============================================================
+;2026-12-24-21-10-41-PM
+;save settings
+;these will only get updated on exit
+;that way i dont have to change all of the code
+;that changes them on the way out
+;so far its only the start up sound im worried about anyway
+;===============================================================
+zsavesettings()
+{
+global zdefsettingsfile
+global zsettings
+global zsfx
+global lfzlines
+global zmsg
+
+	;if it doesnt exist, write it
+	;write the default settings
+	;for now its just the sound effect thing
+	if (zfileexists(zdefsettingsfile) = "") {
+		;msgbox("zloadlines - default file not found - " zlinesinputfile)
+		;write a blank file
+		msgbox("zsavesettings - no default config - writing one`nzdefsettingsfile - " zdefsettingsfile)
+		;zfilewrite(zdefsettingsfile, "1`n0`n")
+		zwritedefaultcfg()
+		return
+	}
+	else {
+		;zfileopen(zdefsettingsfile)
+		;zsettings := lfzlines
+		;lfzlines := []
+		if (zsettings.length > 0) {
+			;zsfx := zsettings[1]
+			;first entry is sound effects
+			;zsettings[1] := zsfx
+			;msgbox("zsavesettings - zsfx - " zsfx)
+			;go through the settings table
+			;update it with the updated values
+			;msgbox("zsavesettings - updating values")
+			ztempoutstring := ""
+			for ztempnum, ztempval in zsettings {
+				switch ztempnum
+				{
+					case "1":
+						;zsfx
+						zsettings[ztempnum] := zsfx
+						ztempoutstring := zsfx "`n"
+						;msgbox(ztempnum " - " ztempval)
+					case "2":
+						;zmsg
+						zsettings[ztempnum] := zmsg
+						ztempoutstring := ztempoutstring zmsg "`n"
+						;msgbox(ztempnum " - " ztempval)
+					default:
+						;reset everything else
+						;while also ignoring trying to load or save
+						zsettings[ztempnum] := ""
+				} ;end switch
+			} ;end for
+			;write file
+			;zfilewrite(zdefsettingsfile, ztempoutstring)
+			zwritedefaultcfg()
+		}
+		else {
+			;settings file there but nothing in it
+			msgbox("zsavesettings - corrupted default config - writing new one`nzdefsettingsfile - " zdefsettingsfile)		
+			;zfilewrite(zdefsettingsfile, "1`n0`n")
+			zwritedefaultcfg()
+		}
+	}
+
+return
+}
+;===============================================================
+
+;========================================
 ;keeps stuff sane as far as threads go
 ;#MaxThreadsPerHotkey 2
 ;2026-07-18-23-43-49-PM
@@ -3500,20 +3749,22 @@ A_FileEncoding := "UTF-8"
 ;doesnt flood their input speed
 SetKeyDelay 25, 10
 
+;mouse coords mode
+CoordMode("mouse", "Screen")
+SetMouseDelay 200, "play"
+
 ;InstallKeybdHook
 ;InstallKeybdHook(true, true)
 ;dont need this so far?
-
-;mouse coords mode
-
-CoordMode("mouse", "Screen")
-
-SetMouseDelay 200, "play"
 
 ;suspend on startup
 ;since i added it to startup programs
 ;with task manager at logon
 suspend 1
+
+;2026-12-24-20-52-19-PM
+;runs everytime it starts
+zloadsettings()
 
 ;startup sound
 ;soundplay "C:\zonide\zip\ahk\sound\zelda-29db-on.wav"
@@ -3523,7 +3774,26 @@ suspend 1
 ;zsound "C:\zonide\zip\ahk\sound\zelda-chest-opening-and-item-catch-m18db.mp3"
 zsound "zelda-chest-opening-and-item-catch-m18db.mp3"
 
+;=====================================================================
+;exit function
+;=====================================================================
+persistent
+
+OnExit(zexit)
+
+zexit(ExitReason, ExitCode) {
+	;this will pass the exit reason and exit code
+	;dont need that for now
+    ;MsgBox("Script is closing! Reason: " ExitReason)
+	
+	;run save settings
+	zsavesettings()
+}
+
+;=====================================================================
+;main startup return
 return
+;=====================================================================
 
 ;=====================================================================
 
@@ -3736,7 +4006,7 @@ return
 
 
 ;send string3
-;sends whatever value is in the lines[zindex2]
+;sends whatever value is in the zlines[zindex2]
 ;this adds "-" zindex2
 ;then incriments zindex2
 ;this is specifically for oblivion spells
@@ -3745,16 +4015,16 @@ return
 ;dot on the num pad no modifier buttons
 zsendslineitemaddsdashzindex2()
 {
-global lines
+global zlines
 global zindex
 global zindex2
 global zmsg
-	if (lines.length = 0) {
+	if (zlines.length = 0) {
 		return
 	}
 	
-	zlen := StrLen(lines[zindex])
-	ztrim := SubStr(lines[zindex], 1, zlen - 1)
+	zlen := StrLen(zlines[zindex])
+	ztrim := SubStr(zlines[zindex], 1, zlen - 1)
 	sleep 1000
 	;sendinput ztrim "-" zindex2
 	sendevent ztrim "-" zindex2
@@ -4067,8 +4337,8 @@ return
 ;control I
 zincrementzindex2()
 {
-global lines
-	if (lines.length = 0) {
+global zlines
+	if (zlines.length = 0) {
 		return
 	}
 global zmsg
@@ -4082,27 +4352,27 @@ return
 ;=====================================================================
 
 ;send string4
-;sends whatever value is in the lines[zindex]
+;sends whatever value is in the zlines[zindex]
 ;doesnt incriment zindex
 
 ;control H
 zsendlineitemnoincrementzindex()
 {
-global lines
+global zlines
 global zindex
 global zmsg
 global znl
-	if (lines.length = 0) {
+	if (zlines.length = 0) {
 		return
 	}
 	if (znl = 0) {
 		;trims the new line off the end
-		zlen := StrLen(lines[zindex])
-		ztrim := SubStr(lines[zindex], 1, zlen - 1)
+		zlen := StrLen(zlines[zindex])
+		ztrim := SubStr(zlines[zindex], 1, zlen - 1)
 		sendtext ztrim
 	}
 	else {
-		sendtext lines[zindex]
+		sendtext zlines[zindex]
 	}
 	;zwmsg(zindex)
 	zwmsg("zindex - " zindex)
@@ -4143,14 +4413,14 @@ return
 ;control Y
 zincrementzindex()
 {
-global lines
-	if (lines.length = 0) {
+global zlines
+	if (zlines.length = 0) {
 		return
 	}
 global zmsg
 global zindex := zindex + 1
-	if (zindex > lines.length) {
-		zindex := lines.length
+	if (zindex > zlines.length) {
+		zindex := zlines.length
 	}
 	;zwmsg(zindex)
 	zwmsg("zindex - " zindex)
@@ -4164,8 +4434,8 @@ return
 ;control U
 zdecrementzindex()
 {
-global lines
-	if (lines.length = 0) {
+global zlines
+	if (zlines.length = 0) {
 		return
 	}
 global zindex
@@ -4225,37 +4495,37 @@ return
 ;=====================================================================
 
 ;send string5
-;sends whatever value is in the lines[zindex]
+;sends whatever value is in the zlines[zindex]
 ;then incriments zindex
 ;this is for no mans sky
-;this adds That lines[zindex] is a Spy!
+;this adds That zlines[zindex] is a Spy!
 
 ;control T
 zsendlineitemisaspy()
 {
-global lines
+global zlines
 global zindex
 global zmsg
 global znl
-	if (lines.length = 0) {
+	if (zlines.length = 0) {
 		return
 	}
 	if (znl = 0) {
 		;trims the new line off the end
-		zlen := StrLen(lines[zindex])
-		ztrim := SubStr(lines[zindex], 1, zlen - 1)
+		zlen := StrLen(zlines[zindex])
+		ztrim := SubStr(zlines[zindex], 1, zlen - 1)
 		;sendtext "That " ztrim " is a Spy!"
 		sleep 1000
 		sendevent "That " ztrim " is a Spy{!}"
 	}
 	else {
-		;sendtext "That " lines[zindex] " is a Spy!"
+		;sendtext "That " zlines[zindex] " is a Spy!"
 		sleep 1000
-		sendevent "That " lines[zindex] " is a Spy{!}"
+		sendevent "That " zlines[zindex] " is a Spy{!}"
 	}
 zindex := zindex + 1
-	if (zindex > lines.length) {
-		zindex := lines.length
+	if (zindex > zlines.length) {
+		zindex := zlines.length
 	}
 	;zwmsg(zindex)
 	zwmsg("zindex - " zindex)
@@ -4432,50 +4702,92 @@ return
 
 ;=====================================================================
 
+;2026-12-24-19-22-26-PM
+;load file
+;this uses its own globals for buffer and lines
+;loads file lines to global table
+;lfzlines
+
+zfileopen(zfileinput)
+{
+	if (zfileinput = "") {
+		msgbox("zloadfile - zfileput = nullstring")
+		return
+	}
+	if (zfileexists(zfileinput) = "") {
+		msgbox("zloadfile - file doesnt exist")
+		return
+	}
+	
+	;global zbuf := fileread("C:\zonide\zip\ahk\filereadzonide.txt")
+	global lfzbuf := fileread(zfileinput)
+	global lfzlines := StrSplit(lfzbuf, "`r`n")
+	global lfzindex := 1
+	;global lfzindex2 := 0
+	;global lfzmsg
+	zwmsg(lfzlines.length)
+	;Loop zlines.length {
+	;	msgbox (zlines[A_Index])
+	;}
+	return
+}
+
+
+;=====================================================================
+
 ;loads file
 ;reports file line count
 ;populates globals
 ;sets defaults
 
+;was
 ;control L
 
 zloadlines()
 {
-;global zbuf := fileread("C:\zonide\zip\ahk\filereadzonide.txt")
-global zbuf := fileread("C:\zonide\zonide-input.txt")
-global lines := StrSplit(zbuf, "`n")
-global zindex := 1
-global zindex2 := 0
-global zmsg
-zwmsg(lines.length)
-;Loop lines.length {
-;	msgbox (lines[A_Index])
-;}
-return
+	;global zbuf := fileread("C:\zonide\zip\ahk\filereadzonide.txt")
+	global zlinesinputfile
+	if (zfileexists(zlinesinputfile) = "") {
+		;msgbox("zloadlines - default file not found - " zlinesinputfile)
+		;write a blank file
+		zfilewrite(zlinesinputfile, "")
+		return
+	}
+	;global zbuf := fileread("C:\zonide\zonide-input.txt")
+	global zbuf := fileread(zlinesinputfile)
+	global zlines := StrSplit(zbuf, "`r`n")
+	global zindex := 1
+	global zindex2 := 0
+	;global zmsg
+	zwmsg(zlines.length)
+	;Loop zlines.length {
+	;	msgbox (zlines[A_Index])
+	;}
+	return
 }
 
 
 ;=====================================================================
 
 ;send string2
-;sends whatever value is in the lines[zindex2]
+;sends whatever value is in the zlines[zindex2]
 ;this adds "-" zindex2
 ;then incriments zindex2
 
 ;control K
 zsendlineszindex2withdash()
 {
-global lines
+global zlines
 global zindex
 global zindex2
 global zmsg
 global znl
-	if (lines.length = 0) {
+	if (zlines.length = 0) {
 		return
 	}
 	
-	zlen := StrLen(lines[zindex])
-	ztrim := SubStr(lines[zindex], 1, zlen - 1)
+	zlen := StrLen(zlines[zindex])
+	ztrim := SubStr(zlines[zindex], 1, zlen - 1)
 	
 	if (znl = 0) {
 		sendtext ztrim "-" zindex2
@@ -4495,33 +4807,33 @@ return
 ;=====================================================================
 
 ;send string
-;sends whatever value is in the lines[zindex]
+;sends whatever value is in the zlines[zindex]
 ;then incriments zindex
 
 ;control J
 zsendlineitemonly()
 {
-global lines
+global zlines
 global zindex
 global zmsg
 global znl
-	if (lines.length = 0) {
+	if (zlines.length = 0) {
 		return
 	}
 	if (znl = 0) {
 		;trims the new line off the end
-		zlen := StrLen(lines[zindex])
-		ztrim := SubStr(lines[zindex], 1, zlen - 1)
+		zlen := StrLen(zlines[zindex])
+		ztrim := SubStr(zlines[zindex], 1, zlen - 1)
 		;sendtext ztrim
 		sendevent ztrim
 	}
 	else {
-		;sendtext lines[zindex]
-		sendevent lines[zindex]
+		;sendtext zlines[zindex]
+		sendevent zlines[zindex]
 	}
 zindex := zindex + 1
-	if (zindex > lines.length) {
-		zindex := lines.length
+	if (zindex > zlines.length) {
+		zindex := zlines.length
 	}
 ;zwmsg(zindex)
 zwmsg("zindex - " zindex)
@@ -4653,10 +4965,10 @@ return
 ;decrement zindex2 - 1
 zdeczindex2()
 {
-global lines
+global zlines
 global zindex2
 global zmsg
-	if (lines.length = 0) {
+	if (zlines.length = 0) {
 		return
 	}
 	if (zindex2 > 0) {
@@ -4681,7 +4993,7 @@ zGlobalReset()
 ;main buffer for text
 ;global zbuf := ""
 ;lines array for loading name file
-;global lines := []
+;global zlines := []
 ;main index for names
 ;global zindex := ""
 ;second index for secondary number for name-# format output
@@ -6552,7 +6864,7 @@ return
 
 ;z file exists
 ;with we aint found shit
-zfe(zsrcfe)
+zfileexists(zsrcfe)
 {
 
 	;2026-07-17-19-24-47-PM
@@ -6602,7 +6914,7 @@ return zfet
 ;z file exists
 ;with we aint found shit
 ;no messagebox
-zfenm(zsrcfe)
+zfileexistsnomsg(zsrcfe)
 {
 
 	;2026-07-17-19-24-47-PM
@@ -6735,7 +7047,7 @@ return dir
 ;file every time with the new hex code
 ;to run image magick
 
-zfc(zsrc, zdest)
+zfilecopy(zsrc, zdest)
 {
 global zmsg
 	if (zsrc = "") {
@@ -6744,7 +7056,7 @@ global zmsg
 	if (zdest = "") {
 		return
 	}
-	tzfe := zfe(zsrc)
+	tzfe := zfileexists(zsrc)
 	if (tzfe = "") {
 		return
 	}
@@ -6779,7 +7091,7 @@ zfm(zsrcm, zdestm)
 	;if (zfmow = "") {
 		;return
 	;}
-	zfem := zfe(zsrcm)
+	zfem := zfileexists(zsrcm)
 	if (zfem = "") {
 		;this doesnt use wmsg
 		;because its a general use function
@@ -6865,7 +7177,7 @@ zdestmilenameextention := ""
 		;return
 	;}
 	
-	zfemsrc := zfe(zsrcm)
+	zfemsrc := zfileexists(zsrcm)
 	if (zfemsrc = "") {
 		;this doesnt use wmsg
 		;because its a general use function
@@ -6879,7 +7191,7 @@ zdestmilenameextention := ""
 		return
 	}
 	
-	;zfemdest := zfe(zsrcm)
+	;zfemdest := zfileexists(zsrcm)
 	
 ;dont need this keeping it for copy paste though	
 ;	if (zfemdest = "") {
@@ -6980,7 +7292,7 @@ zdestmilenameextention := ""
 		;C = COMPRESSED		
 		;"" = NO FOLDER
 
-		zfemdest := zfe(zdestm)
+		zfemdest := zfileexists(zdestm)
 	
 		;this needs inverted
 		;if (zfemdest = "") {
@@ -7109,14 +7421,14 @@ zdatetimetoglobal()
 	
 	;msgbox("zwritedebug - zdebuglogpath - " . zdebuglogpath)
 	
-	;zwrizonideringtofile(zdebuglogpath, zdebugstring)
+	;zfilewrite(zdebuglogpath, zdebugstring)
 	
 	;this way it doesnt reset the global with potential leaks
 	;doesnt work needs temp string
-	;zwrizonideringtofile(zdebuglogpath . "zonide-ahk-debug-log-" . zdatetimetoglobalvar . ".txt, zdebugstring)
+	;zfilewrite(zdebuglogpath . "zonide-ahk-debug-log-" . zdatetimetoglobalvar . ".txt, zdebugstring)
 	ztempfilepath := zdebuglogpath . "zonide-ahk-debug-log-" . zdatetimetoglobalvar . ".txt"
 	
-	zwrizonideringtofile(ztempfilepath, zdebugstring)
+	zfilewrite(ztempfilepath, zdebugstring)
 
 	;clear variables
 	;seems to be stacking for some reason?
@@ -7165,11 +7477,14 @@ return zpathstring
 ;zfilestring:
 ;just whatever crap you want to write
 
-zwrizonideringtofile(zfilepath, zfilestring)
+;2026-12-24-20-20-41-PM
+;changing this to also write blank files
+
+zfilewrite(zfilepath, zfilestring)
 {
 	
-	;msgbox("zwrizonideringtofile - zfilepath - " . zfilepath)
-	;msgbox("zwrizonideringtofile - zfilestring - " . zfilestring)
+	;msgbox("zfilewrite - zfilepath - " . zfilepath)
+	;msgbox("zfilewrite - zfilestring - " . zfilestring)
 
 	;this is copied from the batch write thing for hexbat
 	;zfilepath := "C:\zonide\zip\ahk\bat\hexbat.bat"
@@ -7181,14 +7496,17 @@ zwrizonideringtofile(zfilepath, zfilestring)
 	;zfilepath := zpathendslashcheck(zfilepath)
 	
 	if (zfilepath = "") {
-		msgbox("zwrizonideringtofile - zfilepath - no string")
+		msgbox("zfilewrite - zfilepath - no string")
 		return
 	}
 	
-	if (zfilestring = "") {
-		msgbox("zwrizonideringtofile - zfilestring - no string")
-		return
-	}
+	;2026-12-24-20-21-28-PM
+	;this makes it so it will write
+	;blank files
+;	if (zfilestring = "") {
+;		msgbox("zfilewrite - zfilestring - no string")
+;		return
+;	}
 
 	;open file:
 	;`n option: stand-alone `n to `r`n when writing
@@ -7232,13 +7550,15 @@ zwrizonideringtofile(zfilepath, zfilestring)
 	
 	;might need this still
 	;zfilepath := StrReplace(zfilepath, "-", "`-")
-	;msgbox("zwrizonideringtofile - zfilepath - after dash filter - " . zfilepath)
+	;msgbox("zfilewrite - zfilepath - after dash filter - " . zfilepath)
 	
-	zile := FileOpen(zfilepath, "rw`n")
+	;zile := FileOpen(zfilepath, "rw`n", "UTF-8")
+	zile := FileOpen(zfilepath, "w`n", "UTF-8")
+	;zile := FileOpen(zfilepath, "w`n")
 		if !zile
 		{
 			;zwmsg(zfilepath)
-			msgbox("zwrizonideringtofile - zfilepath - file write error")
+			msgbox("zfilewrite - zfilepath - file write error")
 			return
 		}
 
@@ -7339,7 +7659,7 @@ sleep 3000
 zrhimgnffn := "C:\zonide\" . zrhimgn . ".png"
 
 ;check to see if the png is there
-zrhimgnffnfe := zfe(zrhimgnffn)
+zrhimgnffnfe := zfileexists(zrhimgnffn)
 if (zrhimgnffnfe = "") {
 	zquack()
 	msgbox "zwhbf - zwhbf - hex image for random hex image magic not found"
@@ -7395,7 +7715,7 @@ global zsoundpath
 	zsdtemp := zsoundpath . zsd
 	;zsd := zsoundpath . zsd
 	zsd := zsdtemp
-	;zfesd := zfe(zsd)
+	;zfesd := zfileexists(zsd)
 	;changing this to a no message zfe
 	;caused a recursion error
 	;if the error sound wasnt there
@@ -9170,7 +9490,7 @@ return
 ;=====================================================================
 
 ;send string3
-;sends whatever value is in the lines[zindex2]
+;sends whatever value is in the zlines[zindex2]
 ;this adds "-" zindex2
 ;then incriments zindex2
 ;this is specifically for oblivion spells
@@ -9785,7 +10105,7 @@ return
 ;=====================================================================
 
 ;send string4
-;sends whatever value is in the lines[zindex]
+;sends whatever value is in the zlines[zindex]
 ;doesnt incriment zindex
 
 ;control H
@@ -9835,7 +10155,7 @@ return
 ;=====================================================================
 
 ;send string
-;sends whatever value is in the lines[zindex]
+;sends whatever value is in the zlines[zindex]
 ;then incriments zindex
 
 ;control J
@@ -9849,7 +10169,7 @@ return
 ;=====================================================================
 
 ;send string2
-;sends whatever value is in the lines[zindex2]
+;sends whatever value is in the zlines[zindex2]
 ;this adds "-" zindex2
 ;then incriments zindex2
 
@@ -10112,10 +10432,10 @@ return
 ;=====================================================================
 
 ;send string5
-;sends whatever value is in the lines[zindex]
+;sends whatever value is in the zlines[zindex]
 ;then incriments zindex
 ;this is for no mans sky
-;this adds That lines[zindex] is a Spy!
+;this adds That zlines[zindex] is a Spy!
 ;10-18-2025-making this add the time and date to the clipboard
 
 ;2026-12-23-04-01-51-AM
@@ -10231,6 +10551,8 @@ $^z::
 ;2026-08-18-19-17-57-PM
 ;disabling this
 ;zfftf2automedic()
+;zloadlines()
+;suspend 1
 return
 }
 
@@ -10698,7 +11020,7 @@ return
 
 ;2026-07-20-13-37-45-PM
 ;the debug write issue was this
-;zwrizonideringtofile
+;zfilewrite
 ;2026-07-20-13-27-53-PM
 ;it was this adding a slash to the end..
 ;stucking foopid
