@@ -3529,7 +3529,7 @@ global zsettings := []
 ;0 - off
 ;1 - play sounds on loading - 1 or 0
 ;========================================
-
+;========================================
 zwritedefaultcfg()
 {
 global zdefsettingsfile
@@ -3539,7 +3539,8 @@ global zdefsettingsfile
 	;zmsg := 0
 	zfilewrite(zdefsettingsfile, "1`n0`n")
 }
-
+;========================================
+;========================================
 zloadsettings()
 {
 global zdefsettingsfile
@@ -3573,6 +3574,7 @@ global zmsg
 				zwritedefaultcfg()
 				zsettings[1] := 1
 				zsettings[2] := 0
+				return
 			}
 			
 			if (zsettings.length > 3) {
@@ -3584,6 +3586,7 @@ global zmsg
 				zwritedefaultcfg()
 				zsettings[1] := 1
 				zsettings[2] := 0
+				return
 			}
 
 			;zsfx := zsettings[1]
@@ -3605,8 +3608,6 @@ global zmsg
 					case "1":
 						;zsfx
 						if (ztemptrim = "0" or ztemptrim = "1") {
-							;zsfx := zsettings[ztempnum]
-							;msgbox("zloadsettings - zsfx := zsettings[ztempnum]`n" zsfx " - " zsettings[ztempnum])
 							zsfx := integer(ztemptrim)
 							zsettings[ztempnum] := zsfx
 						}
@@ -3619,8 +3620,6 @@ global zmsg
 					case "2":
 						;zmsg
 						if (ztemptrim = "0" or ztemptrim = "1") {
-							;zmsg := zsettings[ztempnum]
-							;msgbox("zloadsettings - zmsg := zsettings[ztempnum]`n" zmsg " - " zsettings[ztempnum])
 							zmsg := integer(ztemptrim)
 							zsettings[ztempnum] := zmsg
 						}
@@ -3657,13 +3656,16 @@ return
 ;that way i dont have to change all of the code
 ;that changes them on the way out
 ;so far its only the start up sound im worried about anyway
+;added zmsg
+;added a reset default for anything else that leaves a blank line
+;since they arent being tracked through loading
 ;===============================================================
 zsavesettings()
 {
-global zdefsettingsfile
+;global zdefsettingsfile
+;global lfzlines
 global zsettings
 global zsfx
-global lfzlines
 global zmsg
 
 	;if it doesnt exist, write it
