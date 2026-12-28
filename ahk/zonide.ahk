@@ -3339,13 +3339,6 @@ global znl := 0
 ;toggles sound, 1 = on
 global zsfx := 1
 
-;this turns off the control shift m button in hardcode
-;the control shift m button is used for copying the current
-;mouse x and y to the clip board for pasting
-;1 = on
-;0 = off
-global zmbutton := 1
-
 ;this is for control b
 ;you tube video index
 ;-1 is the ask for input number
@@ -4674,12 +4667,9 @@ return
 
 zgetmousepos()
 {
-global zmbutton
-	if (zmbutton = 1) {
-		MouseGetPos(&xpos, &ypos) 
-		A_Clipboard := "mouse cursor - x - " xpos " - y - " ypos
-		;MsgBox "The cursor is at X" xpos " Y" ypos
-	}
+	MouseGetPos(&xpos, &ypos) 
+	A_Clipboard := "mouse cursor - x - " xpos " - y - " ypos
+	;MsgBox "The cursor is at X" xpos " Y" ypos
 return
 }
 
@@ -5018,13 +5008,6 @@ global zmsg := 0
 ;without worrying about the sounds playing
 ;global zsfx := 1
 global zsfx := 0
-
-;this turns off the control shift m button in code
-;the control shift m button is used for copying the current
-;mouse x and y to the clip board for pasting
-;1 = on
-;0 = off
-global zmbutton := 1
 
 ;this is for control b
 ;you tube video index
@@ -8395,7 +8378,20 @@ zdirectoryfilenamereformat()
 	;as much as making the screw ups dump in the same file
 	;which i plan on zonideing
 	;SetWorkingDir, D:\My Folder\Temp
+	
+		
 	zdirectoryfilenamereformatsearchpath := zpathendslashcheck(zdirectoryfilenamereformatsearchpath)
+	
+	;2026-12-27-21-17-37-PM
+	;crashes with gibberish input
+	;path exist check
+	if (zde(zdirectoryfilenamereformatsearchpath)) = "" {
+		;path is messed up
+		msgbox("invalid path`nzdirectoryfilenamereformatsearchpath`n" zdirectoryfilenamereformatsearchpath)
+		zemergencystopgeneralreset()
+		return
+	}
+	
 	SetWorkingDir(zdirectoryfilenamereformatsearchpath)
 
 	;need to make a specific copy of this
@@ -9297,11 +9293,11 @@ return
 ;Click "Down"
 ;Click "Up"
 
-;minibike sort button
+;vehicle sort button
 ;mouse cursor - x - 934 - y - 96
-;minibike player inventory sort button
+;vehicle player inventory sort button
 ;mouse cursor - x - 1567 - y - 557
-;minibike player inventory stack button
+;vehicle player inventory stack button
 ;mouse cursor - x - 1614 - y - 552
 
 
@@ -9353,20 +9349,20 @@ z7daysplayersortmacro()
 }
 
 
-z7dayssortmacrominibike()
+z7dayssortmacrovehicle()
 {
 	;1600x900 location
-	;minibike sort button
+	;vehicle sort button
 	;mouse cursor - x - 934 - y - 96
 	zclickwin2(934, 96, 500, 500, "7 Days To Die")
 	return
 }
 
 
-z7daysplayersortmacrominibike()
+z7daysplayersortmacrovehicle()
 {
 	;1600x900 location
-	;minibike player inventory sort button
+	;vehicle player inventory sort button
 	;mouse cursor - x - 1567 - y - 557
 	zclickwin2(1567, 557, 500, 500, "7 Days To Die")
 	return
@@ -9374,42 +9370,365 @@ z7daysplayersortmacrominibike()
 
 
 
-z7daysquickstackmacrominibike()
+z7daysquickstackmacrovehicle()
 {
 	;1600x900 location
 	;player quick stack button
-	;minibike player inventory stack button
+	;vehicle player inventory stack button
 	;mouse cursor - x - 1614 - y - 552
 	zclickwin2(1614, 552, 500, 500, "7 Days To Die")
 	return
 }
 
-z7daysquickstackplayermacrominibikex2()
+z7daysquickstackplayermacrovehiclex2()
 {
 	;1600x900 location
 	;player quick stack button
-	;minibike player inventory stack button
+	;vehicle player inventory stack button
 	;mouse cursor - x - 1614 - y - 552
 	zclickwin2(1614, 552, 100, 100, "7 Days To Die")
 	zclickwin2(1614, 552, 500, 100, "7 Days To Die")
 	return
 }
 
+;===============
+;2026-12-27-20-49-41-PM
+;7days to die
+;lock macro stuff
+;setup to work with
+;full screen
+;1600 900
+;=====================================================================
+;need to do
+;starting spot then offsets in rows
+;from left to right
+;then move the columns
+;2 for loops should work
+;check the color, then lock or unlock
+;=====================================================================
+;need a
+;clear all locks
+;lock all locks
+;lock and unlock first 2 rows in bike inventory
+;=====================================================================
+;motorcycle lock location
+;mouse cursor - x - 888 - y - 89
+;=====================================================================
+;need first and second for offset
+;=====================================================================
+;from top down left right
+;=====================================================================
+;first row uses y 132
+;=====================================================================
+;motorcycle row 1 and column 1 lock position
+;mouse cursor
+;=====================================================================
+;x
+;294
+;y
+;132
+;motorcycle row 2 and column 1 lock position
+;mouse cursor
+;x
+;376
+;y
+;132
+;=====================================================================
+;offset row 1 column 1 to column 2
+;376x - 294x
+;80
+;=====================================================================
+;second row uses y 212
+;=====================================================================
+;motorcycle row 1 and column 2 lock position
+;mouse cursor
+;x
+;295
+;y
+;212
+;=====================================================================
+;y offset between rows
+;212y - 132y
+;80
+;=====================================================================
+;both offsets seem to be 80 pixels
+;=====================================================================
+;color
+;========unlocked
+;0xFFFFFF
+;========locked
+;0xDECEA3
+;=====================================================================
+;motorcycle inventory
+;row
+;4
+;column
+;10
+;40 slots total
+;=====================================================================
+;end 7 days to die vehicle lock inventory info
+;=====================================================================
+
+;2026-12-27-21-53-29-PM
+;note
+;i can use the eye dropper
+;to check to see where the storage
+;icon is on game hud
+;i think
+;then i can determine if its
+;a box or a vehicle
+;then use the appropriate macro
+;programatically
+
+;2026-12-27-21-41-03-PM
+;need the lock button lock or unlocks first
+z7daystodievehiclelockmodeoff()
+{
+	;motorcycle lock location
+	;mouse cursor - x - 888 - y - 89
+	;color
+	;========unlocked
+	;0xFFFFFF
+	;========locked
+	;0xDECEA3
+
+	;get the lock color
+	zcolor := PixelGetColor(888, 89)
+	;click the button if its off
+	;the color changes...
+	;because of course it does
+	;check if its not white
+	if not (zcolor = "0xFFFFFF") {
+		zclickwin2(888, 89, 100, 100, "7 Days To Die")
+	}
+return
+}
+
+;2026-12-27-21-53-29-PM
+;need the lock button lock or unlocks first
+z7daystodievehiclelockmodeon()
+{
+	;motorcycle lock location
+	;mouse cursor - x - 888 - y - 89
+	;color
+	;========unlocked
+	;0xFFFFFF
+	;========locked
+	;0xDECEA3
+
+	;get the lock color
+	zcolor := PixelGetColor(888, 89)
+	;click the button if its off
+	;the color changes...
+	;because of course it does
+	;check if its not white
+	if (zcolor = "0xFFFFFF") {
+		zclickwin2(888, 89, 100, 100, "7 Days To Die")
+	}
+return
+}
+
+
+;2026-12-27-21-38-04-PM
+;clears all the locks with a vehicle
+;window
+;this does 4 row 10 column
+;dont think ill be making one for the truck
+;i wont ever lock those
+;it should still work for the truck
+;and i would only still need to lock or
+;unlock that section anyway
+;and it would save hotkeys
+;if i did need it, i could just copy paste
+;then edit the number of rows
+
+z7daystodieclearalllocksvehicle4x10()
+{
+	
+return
+}
+
+;2026-12-27-21-53-29-PM
+;adding a check to see which inventory
+;if any, are open
+;then adding it to the existing macros
+
+;using the player inventory
+;4 buttons as a pass
+;just use white
+;getting the yellow color
+;fading orange white whatevr
+;when being moused over
+;was confusing
+
+;the mouse over yellow color?
+;0x404040
+
+
+;2026-12-27-22-24-41-PM
+;this checks to see if any inventory is open
+;then returns the type
+;0 - none
+;1 - storage crate
+;2 - vehicle
+;null - error
+;might add more later
+
+;run this in to a variable
+;zinv := z7daystodieinventorytypeopencheck()
+
+z7daystodieinventorytypeopencheck()
+{
+	;for 1600 900
+	
+	;white
+	;0xFFFFFF
+	;zcolor := PixelGetColor(888, 89)
+	
+	;temp counter for pass
+	;1 - storage crate
+	;2 - vehicle
+	ztmpcount1 := 0
+	ztmpcount2 := 0
+	
+	;temp pass
+	;1 - storage crate
+	;2 - vehicle
+	ztmpass1 := 0
+	ztmpass2 := 0
+
+	;storage crate
+	
+	;================lock
+	;mouse cursor - x - 1448 - y - 554
+	zlock1 := PixelGetColor(1448, 554)
+	if (zlock1 = "0xFFFFFF") {
+			ztmpcount1 := ztmpcount1 + 1
+	}
+	;================sort
+	;mouse cursor - x - 1482 - y - 556
+	zsort1 := PixelGetColor(1482, 556)
+	if (zsort1 = "0xFFFFFF") {
+			ztmpcount1 := ztmpcount1 + 1
+	}
+	;================quickstack
+	;mouse cursor - x - 1527 - y - 558
+	zquickstack1 := PixelGetColor(1527, 558)
+	if (zquickstack1 = "0xFFFFFF") {
+			ztmpcount1 := ztmpcount1 + 1
+	}
+	;================move all
+	;mouse cursor - x - 1569 - y - 560
+	zmoveall1 := PixelGetColor(1569, 560)
+	if (zmoveall1 = "0xFFFFFF") {
+			ztmpcount1 := ztmpcount1 + 1
+	}
+
+	;msgbox(ztmpcount1)
+
+	if (ztmpcount1 = 4) {
+		;should be 4 if the player
+		;has a storage crate open
+		;return 1
+		ztmpass1 := 1
+	}
+
+	;vehicle
+	
+	;================lock
+	;mouse cursor - x - 1524 - y - 550
+	zlock2 := PixelGetColor(1524, 550)
+	if (zlock2 = "0xFFFFFF") {
+			ztmpcount2 := ztmpcount2 + 1
+	}
+	;================sort
+	;mouse cursor - x - 1560 - y - 555
+	zsort2 := PixelGetColor(1560, 555)
+	if (zsort2 = "0xFFFFFF") {
+			ztmpcount2 := ztmpcount2 + 1
+	}
+	;================quickstack
+	;mouse cursor - x - 1607 - y - 560
+	zquickstack2 := PixelGetColor(1607, 560)
+	if (zquickstack2 = "0xFFFFFF") {
+			ztmpcount2 := ztmpcount2 + 1
+	}
+	;================move all
+	;mouse cursor - x - 1647 - y - 561
+	zmoveall2 := PixelGetColor(1647, 561)
+	if (zmoveall2 = "0xFFFFFF") {
+			ztmpcount2 := ztmpcount2 + 1
+	}
+
+	;msgbox(ztmpcount2)
+	
+	if (ztmpcount2 = 4) {
+		;should be 4 if the player
+		;has a vehicle open
+		;return 2
+		ztmpass2 := 1
+	}
+
+	;check the pass combinations
+	;then return the type
+
+	;msgbox(ztmpass1 "`n" ztmpass2)
+
+	if (ztmpass1 = 0 and ztmpass2 = 0) {
+		;neither thing passed
+		return 0
+	}
+	else if (ztmpass1 = 1 and ztmpass2 = 0) {
+		;storage crate
+		return 1
+	}
+	else if (ztmpass1 = 0 and ztmpass2 = 1) {
+		;vehicle
+		return 2
+	}
+	else if (ztmpass1 = 1 and ztmpass2 = 1) {
+		;they both shouldnt be true
+		return 0
+	}
+	else {
+		;this shouldnt happen
+		return
+	}
+
+;shouldnt make it here
+return
+}
+
+;=====================================================================
 ;=====================================================================
 
 ;2026-12-23-03-57-15-AM
 ;7 days to die
-;minibike version
+;vehicle version
 ;expects inventory to be open
 ;quick stack twice
 ;sort inventory for container and player
 
-z7daystodiestackandsortmacrominibike()
+;2026-12-27-21-37-07-PM
+;the velly-heel-ickle
+;£-£
+
+z7daystodiestackandsortmacrovehicle()
 {
 ;double clicks 7 days to die quick stack button
-z7daysquickstackplayermacrominibikex2()
-z7dayssortmacrominibike()
-z7daysplayersortmacrominibike()
+
+;gets stuck sometimes without this
+send "{shift up}"
+send "{ctrl up}"
+
+z7daysquickstackplayermacrovehiclex2()
+z7dayssortmacrovehicle()
+z7daysplayersortmacrovehicle()
+
+;gets stuck sometimes without this
+send "{shift up}"
+send "{ctrl up}"
+
 return
 }
 
@@ -9426,11 +9745,84 @@ return
 z7daystodiestackandsortmacro()
 {
 ;double clicks 7 days to die quick stack button
+
+;gets stuck sometimes without this
+send "{shift up}"
+send "{ctrl up}"
+
 z7daysquickstackmacrox2()
 z7dayscontainersortmacro()
 z7daysplayersortmacro()
+
+;gets stuck sometimes without this
+send "{shift up}"
+send "{ctrl up}"
+
 return
 }
+
+;2026-12-27-23-21-10-PM
+;this checks to see what kind if any
+;type of inventory is open
+;then does the appropriate sort macro
+;this combines control t and shift t
+
+;this also allows me to add future
+;inventory and sort types later
+;if i need to
+
+z7daysgeneralsort()
+{
+	;0 - none
+	;1 - storage crate
+	;2 - vehicle
+	;null - error
+	ztype := z7daystodieinventorytypeopencheck()
+
+	if (ztype = 0) {
+		;0
+		;no inventory open
+		return
+	}
+	;2026-12-27-23-25-44-PM
+	;ellis - "if (this one time) {me and my buddy keith}"
+	else if (ztype = 1) {
+		;1 - storage crate
+		;run the storage crate sort macro
+		z7daystodiestackandsortmacro()
+	}
+	else if (ztype = 2) {
+		;2 - vehicle
+		;run the vehicle sort macro
+		z7daystodiestackandsortmacrovehicle()
+	}
+	else if (ztype = "") {
+		;null
+		;shouldnt happen
+		return
+	}
+;shouldnt make it here
+return
+}
+
+;=====================================================================
+
+;2026-12-27-20-37-15-PM
+;zeyedropper()
+;works with get mouse pos
+;gets the color of the pixel of wherever the mouse is
+;adds it to the clipboard
+
+zeyedropper()	
+{
+	MouseGetPos(&xpos, &ypos)
+	zcolor := PixelGetColor(xpos, ypos)
+	;A_Clipboard := "mouse cursor - x - " xpos " - y - " ypos
+	;A_Clipboard := "mouse cursor - x - " xpos " - y - " ypos "`ncolor - " zcolor
+	A_Clipboard := "mouse cursor`nx`n" xpos "`ny`n" ypos "`ncolor`n" zcolor "`n"
+return
+}
+
 
 ;=====================================================================
 
@@ -10133,6 +10525,9 @@ return
 $^i::
 {
 ;zincrementzindex2()
+;making this z color picker
+zeyedropper()
+suspend 1
 return
 }
 
@@ -10157,6 +10552,7 @@ return
 $^+i::
 {
 zif()
+suspend 1
 return
 }
 
@@ -10223,6 +10619,12 @@ return
 $^l::
 {
 ;zloadlines()
+;2026-12-27-21-44-43-PM
+;making this the lock test
+;for 7 days to die
+;z7daystodievehiclelockmodeon()
+;ztest := z7daystodieinventorytypeopencheck()
+;msgbox(ztest)
 return
 }
 
@@ -10432,8 +10834,9 @@ return
 ;shift t
 $+t::
 {
-z7daystodiestackandsortmacro()
-send "{shift up}"
+;z7daystodiestackandsortmacro()
+;2026-12-27-23-31-23-PM
+z7daysgeneralsort()
 return
 }
 
@@ -10449,16 +10852,14 @@ return
 
 ;2026-12-23-04-01-51-AM
 ;setting this to the
-;7 days to die minibike sort macro
+;7 days to die vehicle sort macro
 
 ;control T
 $^t::
 {
 ;zsendlineitemisaspy()
-z7daystodiestackandsortmacrominibike()
-;control gets stuck without this
-;accidently hit other hot keys after
-send "{ctrl up}"
+;z7daystodiestackandsortmacrovehicle()
+
 return
 }
 
