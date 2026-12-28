@@ -4676,6 +4676,77 @@ return
 
 ;=====================================================================
 
+;this copies the mouse position to the clip board for pasting
+
+;2026-12-28-18-00-55-PM
+;this formats the output to be pasted
+;in to auto hot key as a click mouse line of code
+;with the x and y coded in to the output
+
+zgetmousepos2()
+{
+	MouseGetPos(&xpos, &ypos) 
+	;ztmpstrout := ""
+	ztmpstrout := "zclickwin2(" xpos ", " ypos ", 100, 100, `"test`")"
+	;zclickwin2(ztmpx, ztmpy, 50, 100, "7 Days To Die")
+	;zclickwin2(xpos, ypos, 100, 100, "test")
+	;"mouse cursor - x - " xpos " - y - " ypos
+	A_Clipboard := ztmpstrout
+	;A_Clipboard := "mouse cursor - x - " xpos " - y - " ypos
+	;MsgBox "The cursor is at X" xpos " Y" ypos
+return
+}
+
+
+;idea
+;make one just for 7 days to die
+;one that gets the color
+;the x the y
+;write a line of code to click it
+;and an if statement to see if its that color
+;also make it write the whole function
+;using this naming format
+;zclickxyHEXCOLOR()
+;zclick100200ffffff()
+
+zgetmousepos7days()
+{
+	MouseGetPos(&xpos, &ypos)
+	
+	;ztmpstrout := ""
+	
+	;ztmpstrout := "zclickwin2(" xpos ", " ypos ", 100, 100, `"7 Days To Die`")"
+	
+	ztmpstrout := ""
+	
+	;white
+	;0xFFFFFF
+	
+	zpixel := PixelGetColor(xpos, ypos)
+	
+	msgbox(zpixel)
+	
+	
+	ztmpstrout := ztmpstrout "`nzclickx" xpos "y" ypos "hex" zpixel "7days()`n{"
+
+	ztmpstrout := ztmpstrout "`n`tzpixel := PixelGetColor(" xpos ", " ypos ")"
+
+	ztmpstrout := ztmpstrout "`n`tif (zpixel = `"" zpixel "`") {"	
+	ztmpstrout := ztmpstrout "`n`t`tzclickwin2(" xpos ", " ypos ", 100, 100, `"7 Days To Die`")"		
+	
+	ztmpstrout := ztmpstrout "`n`t}`nreturn`n}`n"
+	
+	;for copying
+	;ztmpstrout := ztmpstrout
+	
+	A_Clipboard := ztmpstrout
+
+return
+}
+
+
+;=====================================================================
+
 ;open mspaint
 ;control M
 zopenmspaint()
@@ -10965,14 +11036,20 @@ return
 ;2026-12-22-18-04-30-PM
 ;disabling this for now
 ;control M
-;$^m::
-;{
-;;zopenmspaint()
-;;zfMouseSpeedToggle()
+$^m::
+{
+;zopenmspaint()
+;zfMouseSpeedToggle()
+
 ;zopenmusicfolder()
 ;suspend 1
-;return
-;}
+
+;2026-12-28-18-09-56-PM
+;zgetmousepos2()
+zgetmousepos7days()
+
+return
+}
 
 
 ;=====================================================================
