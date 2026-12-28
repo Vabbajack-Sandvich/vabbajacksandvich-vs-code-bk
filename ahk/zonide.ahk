@@ -9327,12 +9327,25 @@ z7daysquickstackmacrox2()
 
 ;=====================================================================
 
+;2026-12-28-02-50-05-AM
+;moves the mouse to the center of the screen
+z7dayscentermouse()
+{
+	;sleep 250
+	sleep 100
+	;should be center screen
+	zclickwin2(960, 540, 100, 100, "7 Days To Die")
+}
+
 z7dayscontainersortmacro()
 {
 	;1600x900 location
 	;container sort button
 	;mouse cursor - x - 857 - y - 131
 	zclickwin2(857, 131, 500, 500, "7 Days To Die")
+	
+	z7dayscentermouse()
+
 	return
 }
 
@@ -9345,6 +9358,9 @@ z7daysplayersortmacro()
 	;player sort button
 	;mouse cursor - x - 1493 - y - 554
 	zclickwin2(1493, 554, 500, 500, "7 Days To Die")
+	
+	z7dayscentermouse()
+
 	return
 }
 
@@ -9355,6 +9371,9 @@ z7dayssortmacrovehicle()
 	;vehicle sort button
 	;mouse cursor - x - 934 - y - 96
 	zclickwin2(934, 96, 500, 500, "7 Days To Die")
+	
+	z7dayscentermouse()
+
 	return
 }
 
@@ -9365,10 +9384,11 @@ z7daysplayersortmacrovehicle()
 	;vehicle player inventory sort button
 	;mouse cursor - x - 1567 - y - 557
 	zclickwin2(1567, 557, 500, 500, "7 Days To Die")
+	
+	z7dayscentermouse()
+
 	return
 }
-
-
 
 z7daysquickstackmacrovehicle()
 {
@@ -9377,6 +9397,9 @@ z7daysquickstackmacrovehicle()
 	;vehicle player inventory stack button
 	;mouse cursor - x - 1614 - y - 552
 	zclickwin2(1614, 552, 500, 500, "7 Days To Die")
+	
+	z7dayscentermouse()
+
 	return
 }
 
@@ -9388,6 +9411,9 @@ z7daysquickstackplayermacrovehiclex2()
 	;mouse cursor - x - 1614 - y - 552
 	zclickwin2(1614, 552, 100, 100, "7 Days To Die")
 	zclickwin2(1614, 552, 500, 100, "7 Days To Die")
+	
+	z7dayscentermouse()
+
 	return
 }
 
@@ -9526,6 +9552,9 @@ z7daystodievehiclelockmodeon()
 	;========locked
 	;0xDECEA3
 
+	sleep 250
+	zclickwin2(394, 83, 100, 100, "7 Days To Die")
+
 	;get the lock color
 	zcolor := PixelGetColor(888, 89)
 	;click the button if its off
@@ -9535,6 +9564,10 @@ z7daystodievehiclelockmodeon()
 	if (zcolor = "0xFFFFFF") {
 		zclickwin2(888, 89, 100, 100, "7 Days To Die")
 	}
+	
+	sleep 250
+	zclickwin2(394, 83, 100, 100, "7 Days To Die")
+
 return
 }
 
@@ -9574,8 +9607,8 @@ z7daystodieclearalllocksvehicle4x10()
 	;have to move the cursor
 	;the tooltip fucks up the click
 	;mouse cursor - x - 394 - y - 83
-	zclickwin2(394, 83, 100, 100, "7 Days To Die")
-	sleep 250
+	;zclickwin2(394, 83, 100, 100, "7 Days To Die")
+	;sleep 250
 
 	;10 blank slots in array
 	;zrow := ["", "", "", "", "", "", "", "", "", ""]
@@ -9699,8 +9732,8 @@ z7daystodielocktoptworowsvehicle2x10()
 	;have to move the cursor
 	;the tooltip fucks up the click
 	;mouse cursor - x - 394 - y - 83
-	zclickwin2(394, 83, 100, 100, "7 Days To Die")
-	sleep 250
+	;zclickwin2(394, 83, 100, 100, "7 Days To Die")
+	;sleep 250
 
 	;10 blank slots in array
 	;zrow := ["", "", "", "", "", "", "", "", "", ""]
@@ -9815,7 +9848,7 @@ z7daystodieclearallthenlocktop2rowsvehicle2x10()
 {
 z7daystodieclearalllocksvehicle4x10()
 ;msgbox("z7daystodieclearalllocksvehicle4x10")
-sleep 500
+sleep 250
 z7daystodielocktoptworowsvehicle2x10()
 ;msgbox("z7daystodielocktoptworowsvehicle2x10")
 return
@@ -9994,6 +10027,7 @@ z7daystodiestackandsortmacrovehicle()
 ;gets stuck sometimes without this
 send "{shift up}"
 send "{ctrl up}"
+send "{alt up}"
 
 z7daysquickstackplayermacrovehiclex2()
 z7dayssortmacrovehicle()
@@ -10002,6 +10036,7 @@ z7daysplayersortmacrovehicle()
 ;gets stuck sometimes without this
 send "{shift up}"
 send "{ctrl up}"
+send "{alt up}"
 
 return
 }
