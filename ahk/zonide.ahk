@@ -4724,8 +4724,7 @@ zgetmousepos7days()
 	
 	zpixel := PixelGetColor(xpos, ypos)
 	
-	msgbox(zpixel)
-	
+	;msgbox(zpixel)
 	
 	ztmpstrout := ztmpstrout "`nzclickx" xpos "y" ypos "hex" zpixel "7days()`n{"
 
@@ -10193,7 +10192,7 @@ return
 ;gets the color of the pixel of wherever the mouse is
 ;adds it to the clipboard
 
-zeyedropper()	
+zeyedropper()
 {
 	MouseGetPos(&xpos, &ypos)
 	zcolor := PixelGetColor(xpos, ypos)
@@ -10204,6 +10203,43 @@ return
 }
 
 
+;=====================================================================
+
+;2026-12-29-12-20-30-PM
+;zinputbox(zinputstr)
+;this returns the string
+;also cancels and suspends
+;all the normal inputbox stuff
+
+zinputbox(zprompt, ztitle, zoptions, zdefault)
+{
+	;the inputs can have nothing
+	
+	;InputBoxObj := InputBox(Prompt, Title, Options, Default)
+	
+	zinputboxtmp := inputbox(zprompt, ztitle, zoptions, zdefault)
+	
+	if not (zinputboxtmp.result = "Cancel") {
+		if (zinputboxtmp.value = "") {
+			zwmsg("zinputbox`nzinputboxtmp.value = null")
+			suspend 1
+			return
+		}
+		else {
+			;return the box value
+			return zinputboxtmp.value
+		}
+	}
+	else {
+		;clicked cancel
+		suspend 1
+		return
+	}
+
+return
+}
+
+;=====================================================================
 ;=====================================================================
 
 ;end of functions
