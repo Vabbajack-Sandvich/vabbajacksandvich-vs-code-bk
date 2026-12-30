@@ -5812,6 +5812,19 @@ zfilenameformatdashdotunderscore(zanumfilter)
 
 zfilenameformatdashdotunderscorewithextention(zanumfilter, zfilenameextention)
 {
+	;this wont work on files with no extention
+	;this expects the extention to not have a dot
+	;txt
+	;not.txt
+	;msgbox("zfilenameextention - " zfilenameextention)
+
+	;adding the time stamp to a nulloutput
+	;fix
+	global zdatetimetoglobalvar
+	
+	;update the variable
+	zdatetimetoglobal()
+
 	;i think these need to be different to prevent
 	;a crash. otherwise it says its not defined i think
 	;dont remember why did it, dont think its a typo
@@ -6127,6 +6140,81 @@ zfilenameformatdashdotunderscorewithextention(zanumfilter, zfilenameextention)
 	
 	;msgbox("zfnfddutemp - " . zfnfddutemp)
 	;zwmsg("zfnfddutemp - " . zfnfddutemp)
+	
+	;2026-12-30-02-43-33-AM
+	;adding a thing to trim -as
+	;the first character
+	
+	;NewStr := SubStr(String, StartingPos , Length)
+	
+	zfirstchar := substr(zfnfddutemp, 1, 1)
+	
+	;msgbox("zfirstchar - " zfirstchar)
+	
+	if (zfirstchar = "-") {
+		;first character is -
+		;all multi dashes have been fixed up to here
+		;dont have to check for them
+		;msgbox("zfnfddutemp - " zfnfddutemp)
+		ztmptrim := substr(zfnfddutemp, 2, strlen(zfnfddutemp) - 1)
+		;msgbox("ztmptrim - " ztmptrim)
+		zfnfddutemp := ztmptrim
+		;msgbox("zfnfddutemp - " zfnfddutemp)
+	}
+	
+	;2026-12-30-03-04-19-AM
+	;just noticed that if this returns nothing
+	;it will still move the file
+	;but it wont be renamed
+	
+	;testing this by setting it to null
+	;zfnfddutemp := ""
+	
+	;found out why
+	;this works if the filter returns a null
+
+	;in zdirectoryfilenamereformat()
+	;				zdestaftertempstring := zetaftertempdirstring . zfilelisttoglobaltable_filenameafterformat
+
+	;but, only because of this line
+	;it treats the destination as a directory
+	;and filemove uses it
+				
+	;adding something in the filter to prevent a null
+	;and just time stamping it at the end
+
+	;zdatetimetoglobalvar
+	
+	;adding a double check to see that its not just the extention and returned null somehow
+	
+	;other languages or unicode would do that
+	
+	;SplitPath Path , &OutFileName, &OutDir, &OutExtension, &OutNameNoExt, &OutDrive
+	;SplitPath(zfnfddutemp, , , &tmpextention, )
+	
+	;msgbox("zfnfddutemp - " zfnfddutemp)
+	;msgbox("tmpextention - " tmpextention)
+
+	SplitPath(zfnfddutemp, , , &tmpextention, &tmpname, )
+	
+	;msgbox("tmpname - " tmpname)
+	
+	if (tmpname = "") {
+		;final check
+		;if the name is somehow null
+		;timestamp it
+		zfnfddutemp := zdatetimetoglobalvar "." zfilenameextention
+	}
+	
+	if (zfnfddutemp = "") {
+		;this shouldnt happen
+		;but if it does
+		zfnfddutemp := zdatetimetoglobalvar "." zfilenameextention 
+	}
+	
+	;msgbox("zfnfddutemp - " zfnfddutemp)
+	
+	;msgbox("zfirstchar - " zfirstchar)
 	
 	return zfnfddutemp
 	;znumfilter := zfnfddutemp
@@ -8660,7 +8748,26 @@ zdirectoryfilenamereformat()
 
 				SetWorkingDir(zetaftertempdirstring)
 				
+				;2026-12-30-03-09-20-AM
+				;debug msgbox
+				;testing what happens when
+				;the filter returns null
+				;msgbox("zfilelisttoglobaltable_filenameafterformat - " zfilelisttoglobaltable_filenameafterformat)
+				
 				zdestaftertempstring := zetaftertempdirstring . zfilelisttoglobaltable_filenameafterformat
+
+				;zdestaftertempstring
+				;debug
+				;zdestaftertempstring
+				;msgbox("zdestaftertempstring - " zdestaftertempstring)
+
+				;this works if the filter returns a null
+				;but, only because of this line
+				;it treats the destination as a directory
+				;and filemove uses it
+				
+				;adding something in the filter to prevent a null
+				;and just time stamping it at the end
 
 				zfilerenamewithtimestampinsteadofoverwrite(zsrcbeforetempstring, zdestaftertempstring)
 				
@@ -10263,8 +10370,6 @@ return
 ;XButton2 - thumb button forward 5
 ;for 7 days to die initially
 ;toggles the auto hold down mouse 1
-;the same as shift g
-;was control g
 
 $XButton2::
 {
@@ -11914,3 +12019,84 @@ return
 ;oops
 ;because it would try to find the duck.mp3
 ;every time
+
+;2026-12-30-00-09-20-AM
+;todo
+;zlazy screen reader
+;make a starting pixel grid scan
+;from x y to x2 y2
+;store each line
+;comma seperated values
+;use string split to get the values
+;could use 2 global tables
+;for current grid scan
+;loaded in to memory
+;if i needed more though
+;i could just make more globals
+;rather than load it from file every time
+;then i should be able to compare
+;stored versus active
+;and not have to worry
+;about whatever particular thing
+;they are
+
+;this would work for games
+;and other stuff pretty easy
+;to determine computer states
+
+;just "look" at whatever interface
+;thing is active
+
+;since it stores the exact x y x2 y2
+;could make that the first 2 lines
+;everytime
+
+;the for loop that takes it apart
+;after loading can just fork at 1 and 2 for the first 2 lines
+;store the values for start and end
+;then continue through the rest till the end
+;and store that as the "image"
+
+;kind of dont need that
+;when a few pixels work fine
+
+;it would be more useful and less tedius to use
+
+;if i made a copy paste code gen macro
+
+;that did all of the globals function, grid, tables, x, y etc
+
+;just using the starting mouse pos
+
+;a default of 100x100 or something
+
+;then modify it after pasting
+
+;could simulate transparent by using "not this color"
+
+;2026-12-30-02-22-28-AM
+;lines 1 2 3 4
+;1 - x
+;2 - y
+;3 - x2
+;4 - y2
+;the 5th line is the whole image section comma seperated hex values in autohotkey expected format
+;should make it easier to pick out the values later
+
+;could make a gui program in visual basic to display the images
+;just reading and writing the pixels
+
+;========
+;2026-12-30-02-14-19-AM
+;========
+;7days damage estimate
+;========
+;10% comando set
+;10% land claim perk
+;10% urban combat perk, being inside, shooting the zombies outside
+;might have to fix the cage so im sure that it counts as the character being inside a building
+;10% recog
+;40% more?
+;========
+
+
