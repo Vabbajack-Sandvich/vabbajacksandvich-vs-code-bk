@@ -3490,6 +3490,21 @@ global zgeneralemergencystop := 0
 ;this is for numfilter
 ;global znumfilter := ""
 
+;2027-01-01-23-29-10-PM
+;zgetmouseposwflist()
+;this is the appended list of functions
+;to be pasted
+global zgmlist := ""
+;this is the appended function name list
+global zgmflist := ""
+
+;2027-01-02-00-12-39-AM
+;making a second version
+;of the function list thing
+;that doesnt write functions
+;that only writes the mouse move lines
+;zgetmouseposwlines()
+global zgmll := ""
 
 ;========================================
 ;end globals
@@ -4743,6 +4758,341 @@ zgetmousepos7days()
 return
 }
 
+
+;2027-01-01-22-47-22-PM
+;need a function based off of the 7 days to die function writing macro
+;that gets the pixel
+;manually sets the mouse
+;then sends click up waits click down
+;but without using an active window
+;that needs to be a seperate function
+
+zmouseclickxyw(zmx, zmy, zmw)
+{
+	;100 sleep should work for all of them for most stuff?
+	;200 maybe?
+	
+	if (zmx = "") {
+		return
+	}
+	if (zmy = "") {
+		return
+	}
+	if (zmw = "") {
+		return
+	}
+
+	mousemove(zmx, zmy, 0)
+	sleep zmw
+	Click "Down"
+	;send "{click}"
+	sleep zmw
+	Click "Up"
+	sleep zmw
+
+return
+}
+
+;2027-01-01-22-55-19-PM
+;this writes a function using
+;zmouseclickxyw(zgmx, zgmy, 100)
+
+;the function doesnt check anything
+;it justs moves the mouse
+;waits then clicks waits clicks up
+
+;its so i can copy and paste the entire function from a hotkey for a set of pixels i want clicked
+
+zgetmouseposwf()
+{
+	
+global zdatetimetoglobalvar
+
+	zdatetimetoglobal()
+
+	MouseGetPos(&zgmx, &zgmy) 
+	
+	zgmtmpoutstr := ""
+	
+	;zgmtmpoutstr := zgmtmpoutstr "`n;" zdatetimetoglobalvar "`n"
+	
+	zgmtmpoutstr := zgmtmpoutstr "`n;" zdatetimetoglobalvar
+	
+	zgmtmpoutstr := zgmtmpoutstr "`nzmouseclick" zgmx "x" zgmy "y()`n{`n"
+	
+	
+	zgmtmpoutstr := zgmtmpoutstr "`tzmouseclickxyw(" zgmx ", " zgmy ", 100)"
+	
+	zgmtmpoutstr := zgmtmpoutstr "`nreturn`n}`n"
+
+	A_Clipboard := zgmtmpoutstr
+	
+	;A_Clipboard := "mouse cursor - x - " xpos " - y - " ypos
+	;MsgBox "The cursor is at X" xpos " Y" ypos
+return
+}
+
+
+;2027-01-01-23-15-15-PM
+zmouseclick1177x663y()
+{
+	zmouseclickxyw(1177, 663, 100)
+return
+}
+
+;for test macro
+
+;click pencil
+;2027-01-01-23-18-16-PM
+zmouseclick286x86y()
+{
+	zmouseclickxyw(286, 86, 100)
+return
+}
+
+;click red
+;2027-01-01-23-19-13-PM
+zmouseclick970x77y()
+{
+	zmouseclickxyw(970, 77, 100)
+return
+}
+
+;click size
+;2027-01-01-23-19-25-PM
+zmouseclick745x123y()
+{
+	zmouseclickxyw(745, 123, 100)
+return
+}
+
+;click largest size
+;2027-01-01-23-19-51-PM
+zmouseclick779x330y()
+{
+	zmouseclickxyw(779, 330, 100)
+return
+}
+
+;click some part of the canvas
+;2027-01-01-23-20-01-PM
+zmouseclick606x471y()
+{
+	zmouseclickxyw(606, 471, 100)
+return
+}
+
+;test for mspaint to click stuff
+;then draw a red dot on the canvas
+
+ztestmacroclickpaintdrawdot()
+{
+;2027-01-01-23-22-35-PM
+;it worked
+zmouseclick286x86y()
+zmouseclick970x77y()
+zmouseclick745x123y()
+zmouseclick779x330y()
+zmouseclick606x471y()
+
+return
+}
+
+;2027-01-01-23-27-03-PM
+;this is for getting a few locations
+;it adds the new string to a global string at the end
+;so you can just hit the button in a bunch of locations
+;and it will write a function for each spot
+;then add it to the string
+;so you can copy and paste it to notepad
+;then edit it if you want to
+;ill need a second global string that adds the function name every time
+;just appending to the string
+;then clearing it later with
+;another hotkey
+;need another hotkey to output the final combination function
+;from the 2 global lists
+;the output one can clear it
+;and i can save a hotkey
+;control alt m should output and clear it
+
+zgetmouseposwflist()
+{
+	global zdatetimetoglobalvar
+
+	zdatetimetoglobal()
+	
+	;this is the appended list of functions
+	;to be pasted
+	global zgmlist
+	;this is the appended function name list
+	global zgmflist
+
+	MouseGetPos(&zgmx, &zgmy) 
+	
+	zgmtmpoutstr := ""
+	
+	;zgmtmpoutstr := zgmtmpoutstr "`n;" zdatetimetoglobalvar "`n"
+	
+	;timestamp
+	;zgmtmpoutstr := zgmtmpoutstr "`n;" zdatetimetoglobalvar
+	;removing starting return
+	zgmtmpoutstr := zgmtmpoutstr ";" zdatetimetoglobalvar
+	
+	;before function name
+	zgmtmpoutstr := zgmtmpoutstr "`n"
+	
+	;function name only
+	zgmtmpoutstr := zgmtmpoutstr "zmouseclick" zgmx "x" zgmy "y()"
+	
+	zfunctionnameonly := "zmouseclick" zgmx "x" zgmy "y()"
+	
+	;append to global function name list
+	zgmflist := zgmflist "`n" zfunctionnameonly
+	
+	;after function name
+	zgmtmpoutstr := zgmtmpoutstr "`n{`n"
+	
+	zgmtmpoutstr := zgmtmpoutstr "`tzmouseclickxyw(" zgmx ", " zgmy ", 100)"
+	
+	zgmtmpoutstr := zgmtmpoutstr "`nreturn`n}`n"
+
+	;A_Clipboard := zgmtmpoutstr
+	
+	;msgbox(zgmtmpoutstr)
+
+	;append the whole function to the global list of functions
+	zgmlist := zgmlist "`n" zgmtmpoutstr
+	
+	;msgbox(zgmlist)
+	
+return
+}
+
+;2027-01-01-23-45-53-PM
+;this outputs the functions and their names at the end
+;then sets it to the clipboard
+;this clears the global function list and function name lists after
+
+;at the time of writing this it was for
+;control alt M
+
+zoutputmouseposlist()
+{
+	;this is the appended list of functions
+	;to be pasted
+	global zgmlist
+	;this is the appended function name list
+	global zgmflist
+	
+	;msgbox(zgmlist)
+	;msgbox(zgmflist)
+
+	if (zgmlist = "") {
+		;if the function list is empty clear the function name list
+		zgmflist := ""
+		return
+	}
+	if (zgmflist = "") {
+		;if the name list is empty clear the function list
+		zgmlist := ""
+		return
+	}
+	
+	ztmpoutstr := zgmlist "`n" zgmflist
+	
+	;msgbox(ztmpoutstr)
+	
+	A_Clipboard := ztmpoutstr
+
+	;clear both global function lists
+	zgmlist := ""
+	zgmflist := ""
+	
+return
+}
+
+;2027-01-02-00-11-28-AM
+;==
+;teal dear farts
+;that works
+;but this is better
+;==
+;the above version works
+;but it would be easier
+;to only generate the lines
+;that move the mouse
+;im leaving the above
+;because it does work
+;making a second version for only lines in the list
+
+;2027-01-02-00-14-18-AM
+;new version for just lines
+;it needs its own output function an hotkey too
+;alt m for the list
+;control alt m for the output to the clipboard and clear
+
+zgetmouseposwlines()
+{
+	;global mouse click lines string
+	global zgmll
+	
+	MouseGetPos(&zgmx, &zgmy) 
+	
+	zgmtmpoutstr := ""
+		
+	;just the line
+	zgmtmpoutstr := zgmtmpoutstr "zmouseclickxyw(" zgmx ", " zgmy ", 100)"
+	
+	;msgbox(zgmtmpoutstr)
+
+	;append the whole function to the global list of functions
+	zgmll := zgmll "`n" zgmtmpoutstr
+	
+return
+}
+
+;this outputs the line list to the clipboard
+zoutputmouseposlineslist()
+{
+	;global mouse click lines string
+	global zgmll
+	
+	;msgbox(zgmll)
+	;msgbox(zgmflist)
+
+	if (zgmll = "") {
+		;if the function list is empty clear the function name list
+		return
+	}
+	
+	;ztmpoutstr := ""
+	
+	;msgbox(ztmpoutstr)
+	
+	A_Clipboard := zgmll
+	
+	;clear the mouse pos lines list
+	zgmll := ""
+
+return
+}
+
+;2027-01-02-00-30-13-AM
+;this is for the mouse pos lines test
+;notepad test
+zmouselinestest()
+{
+
+zmouseclickxyw(286, 89, 100)
+zmouseclickxyw(1054, 67, 100)
+zmouseclickxyw(738, 107, 100)
+zmouseclickxyw(788, 316, 100)
+zmouseclickxyw(288, 90, 100)
+zmouseclickxyw(316, 87, 100)
+zmouseclickxyw(390, 335, 100)
+return
+}
 
 ;=====================================================================
 
@@ -6209,8 +6559,24 @@ zfilenameformatdashdotunderscorewithextention(zanumfilter, zfilenameextention)
 	if (zfnfddutemp = "") {
 		;this shouldnt happen
 		;but if it does
-		zfnfddutemp := zdatetimetoglobalvar "." zfilenameextention 
+		zfnfddutemp := zdatetimetoglobalvar "." zfilenameextention
 	}
+	
+	;if its somehow just a dot
+	;havent seen this
+	;but thinking that if its another language
+	;with odd characters
+	;and named odd.odd
+	;it would return only a dot
+	
+	if (zfnfddutemp = ".") {
+		;this shouldnt happen
+		;but if it does
+		;lol im making it do timestamp . timestamp
+		;zfnfddutemp := zdatetimetoglobalvar "." zfilenameextention
+		zfnfddutemp := zdatetimetoglobalvar "." zdatetimetoglobalvar
+	}
+	
 	
 	;msgbox("zfnfddutemp - " zfnfddutemp)
 	
@@ -7300,9 +7666,8 @@ return
 ;ican see the whole thing as it gets called
 ;and bookmark the things
 
-;zfm2(zsrcm, zdestm)
-
-;zfm2(zsrcm, zdestm)
+;2026-12-30-03-47-18-AM
+;this has since been fixed with time stamps etc
 
 zfilerenamewithtimestampinsteadofoverwrite(zsrcm, zdestm)
 {
@@ -9506,12 +9871,24 @@ z7daysquickstackmacrox2()
 
 ;2026-12-28-02-50-05-AM
 ;moves the mouse to the center of the screen
+;2026-12-31-08-00-23-AM
+;making it so it doesnt click
+;and only moves it
 z7dayscentermouse()
 {
+	;game runs at
+	;1600 900
+	;screen still runs at
+	;1920 1080
 	;sleep 250
 	sleep 100
 	;should be center screen
-	zclickwin2(960, 540, 100, 100, "7 Days To Die")
+	;zclickwin2(960, 540, 100, 100, "7 Days To Die")
+	ztmpwin := WinActive("7 Days To Die")
+	if not (ztmpwin = 0) {
+		mousemove(960, 540, 0)
+	}
+return
 }
 
 z7dayscontainersortmacro()
@@ -9904,7 +10281,7 @@ z7daystodielocktoptworowsvehicle2x10()
 	
 	;turn on lock mode
 	z7daystodievehiclelockmodeon()
-	sleep 250
+	;sleep 250
 	
 	;have to move the cursor
 	;the tooltip fucks up the click
@@ -10015,6 +10392,79 @@ z7daystodielocktoptworowsvehicle2x10()
 	
 return
 }
+
+;2026-12-31-07-49-45-AM
+;taking out comments i dont need
+;for this version
+;working version
+;making it lock first 3 rows
+
+z7daystodielocktopthreerowsvehicle3x10()
+{
+	ztype := z7daystodieinventorytypeopencheck()
+	
+	;2 - vehicle
+	if not (ztype = 2) {
+		;vehicle inventory not open
+		return
+	}
+	
+	;turn on lock mode
+	z7daystodievehiclelockmodeon()
+	;sleep 250
+	
+	zoffset := 78
+	
+	zbasex := 296
+	zbasey := 138
+		
+	ztmpx := ""
+	ztmpy := ""
+	
+	ztmplooprow := 0
+	ztmploopcol := 0
+	
+	send "{shift up}"
+	send "{ctrl up}"
+	send "{alt up}"
+	
+	;loop 4 {
+	loop 3 {
+	;loop 2 {
+		;rows
+		ztmpy := zbasey + (zoffset * ztmplooprow)
+		loop 10 {
+			;columns
+			ztmpx := zbasex + (zoffset * ztmploopcol)
+						
+			zlock := PixelGetColor(ztmpx, ztmpy)
+			;white
+			;0xFFFFFF
+			
+			if (zlock = "0xFFFFFF") {
+			
+			;if not (zlock = "0xFFFFFF") {
+			
+				zclickwin2(ztmpx, ztmpy, 50, 100, "7 Days To Die")
+			
+			}
+			
+			
+			sleep 50
+			
+			ztmploopcol := ztmploopcol + 1
+		} ; end columns
+		ztmpx := zbasex
+		ztmploopcol := 0
+		ztmplooprow := ztmplooprow + 1
+	} ; end rows
+	
+	sleep 250
+	z7daystodievehiclelockmodeoff()
+	
+return
+}
+
 
 ;2026-12-28-01-59-42-AM
 ;check to see if vehicle is open
@@ -11129,6 +11579,22 @@ return
 
 ;=====================================================================
 
+;2026-12-31-07-51-45-AM
+;7 days to die
+;3x lock vehicle macro
+;swapping hotkeys for 2 and 3x
+
+;control alt L
+
+$^!l::
+{
+z7daystodielocktoptworowsvehicle2x10()
+;z7daystodielocktopthreerowsvehicle3x10()
+return
+}
+
+;=====================================================================
+
 ;2026-06-19-01-45-04-AM
 ;notepad++ language menu path set
 ;☼-☼
@@ -11164,7 +11630,8 @@ return
 ;alt l
 $!l::
 {
-z7daystodieclearallthenlocktop2rowsvehicle2x10()
+;z7daystodieclearallthenlocktop2rowsvehicle2x10()
+z7daystodielocktopthreerowsvehicle3x10()
 ;suspend 1
 return
 }
@@ -11187,7 +11654,13 @@ $^m::
 
 ;2026-12-28-18-09-56-PM
 ;zgetmousepos2()
-zgetmousepos7days()
+
+;zgetmousepos7days()
+
+;ztestmacroclickpaintdrawdot()
+
+;2027-01-02-00-30-35-AM
+;zmouselinestest()
 
 return
 }
@@ -11212,10 +11685,54 @@ return
 ;alt m
 $!m::
 {
-zgetmousepos()
+;this one just writes an x y line
+;zgetmousepos()
+;this one writes a function
+;zgetmouseposwf()
+
+;this was a test for the above
+;zmouseclick1177x663y()
+
+;this appends a list of locations
+;to a global string
+;for use with control alt m
+;zgetmouseposwflist()
+;for output
+;uses zoutputmouseposlist()
+
+;for use with the lines global string
+;it generates a list of mouse locations
+;then outputs and clears them
+;using control alt m
+;for output
+;uses zoutputmouseposlineslist()
+zgetmouseposwlines()
 return
 }
 
+
+;=====================================================================
+
+;2027-01-01-23-52-57-PM
+;this outputs the appened mouse locations
+;and their functions and a list of their names
+;at the end to the clipboard
+;then clears the global strings
+
+;control alt m
+$^!m::
+{
+;for the first version
+;for input
+;uses zgetmouseposwflist()
+;zoutputmouseposlist()
+
+;second version just lines
+;for input
+;uses zgetmouseposwlines
+zoutputmouseposlineslist()
+return
+}
 
 ;=====================================================================
 
@@ -12086,17 +12603,42 @@ return
 ;could make a gui program in visual basic to display the images
 ;just reading and writing the pixels
 
+;keeping it as 1 string
+;then just doing a 1 string = 2 string
+;is the easiest way
+;if the scan is the exact same pixels
+;it would be the same string
+
+;its the easiest way to store
+;scan and compare
+
+;i could count the colors and do a percentage compare too
+;if its within a certain percent, it passes as true
+;kind of fuzzy, but if an icon is pure white and just the background changes around it, if its above 50%, or make it adjustable
+;then it doesnt have to be exact
+;if it contains most of the same amount of colors
+
+;might have to do color ranges
+
+;i would have to determine which color was the main color among a lot of colors
+
+;might skip that part and just do strict compare
+
 ;========
 ;2026-12-30-02-14-19-AM
 ;========
 ;7days damage estimate
 ;========
 ;10% comando set
-;10% land claim perk
+;10% land claim perk - this is 20% but against blocks
 ;10% urban combat perk, being inside, shooting the zombies outside
 ;might have to fix the cage so im sure that it counts as the character being inside a building
 ;10% recog
 ;40% more?
+;30% more
 ;========
 
-
+;2026-12-31-22-46-53-PM
+;make a macro that locks
+;any vehicle square that isnt gray
+;meaning it should have an item in it
