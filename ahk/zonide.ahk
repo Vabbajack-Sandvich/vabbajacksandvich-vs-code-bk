@@ -3766,6 +3766,11 @@ A_FileEncoding := "UTF-8"
 ;doesnt flood their input speed
 SetKeyDelay 25, 10
 
+;2027-01-02-02-08-04-AM
+;added this might screw stuff up
+CoordMode("Pixel", "Screen")
+
+;this was here
 ;mouse coords mode
 CoordMode("mouse", "Screen")
 SetMouseDelay 200, "play"
@@ -3902,6 +3907,33 @@ zdatetimetoclipboard()
 	;this one is the one that works for 24 hour format
 	zcurrentDateTime := FormatTime(A_Now . ' L0x409', "yyyy-MM-dd-HH-mm-ss-tt")
 	A_Clipboard := zcurrentDateTime
+	
+	;2027-01-02-00-57-24-AM
+	;adding a thing to click
+	;somewhere in notepad ++
+	;to bring its focus back
+	;so i dont have to click
+	;it everytime i do the timestamp
+	
+	znp := WinActive("Notepad++")
+	if (znp = 0) {
+		return
+	}
+	else {
+		;notepad++ is open and active
+		;send a click
+		;send "{click}"
+		;should click the title bar
+		zmouseclickxyw(937, 11, 100)
+	}
+	;2027-01-02-01-04-27-AM
+	;test
+	;yeah it works
+	;having it click that part
+	;of the title bar
+	;keeps the cursor where it is
+	;and i dont have to click it again
+	
 return
 }
 
@@ -10264,6 +10296,133 @@ z7daystodieclearalllocksvehicle4x10()
 return
 }
 
+z7daystodieclearalllocksvehicle10x10()
+{
+	;2026-12-28-01-11-58-AM
+	;got it to work
+	
+	;2026-12-27-23-43-55-PM
+	
+	ztype := z7daystodieinventorytypeopencheck()
+	
+	;2 - vehicle
+	if not (ztype = 2) {
+		;vehicle inventory not open
+		return
+	}
+	
+	;turn on lock mode
+	z7daystodievehiclelockmodeon()
+	sleep 250
+	
+	;have to move the cursor
+	;the tooltip fucks up the click
+	;mouse cursor - x - 394 - y - 83
+	;zclickwin2(394, 83, 100, 100, "7 Days To Die")
+	;sleep 250
+
+	;10 blank slots in array
+	;zrow := ["", "", "", "", "", "", "", "", "", ""]
+	;4 columns
+	;zcol :=  ["", "", "", ""]
+	
+	;offset should be 80 for x and y
+	
+	;2026-12-28-00-58-41-AM
+	;the interface isnt even
+	;trying to find a sweet spot offset
+	
+	zoffset := 78
+	
+	;first lock
+	;zbasex := 294
+	;zbasey := 132
+	
+	;trying new center starting spot
+	;to get more consistant reading of white or not
+	
+	;mouse cursor - x - 292 - y - 134
+	zbasex := 296
+	zbasey := 138
+	
+	;have to remove the offset for the first pass
+	;zbasex := zbasex - zoffset
+	;zbasey := zbasey - zoffset
+	
+	ztmpx := ""
+	ztmpy := ""
+	
+	ztmplooprow := 0
+	ztmploopcol := 0
+	
+	;ztmpdebugout := ""
+	
+	;gets stuck sometimes without this
+	send "{shift up}"
+	send "{ctrl up}"
+	send "{alt up}"
+	
+	loop 10 {
+		;rows
+		ztmpy := zbasey + (zoffset * ztmplooprow)
+		loop 10 {
+			;columns
+			ztmpx := zbasex + (zoffset * ztmploopcol)
+			
+			;the x an y should be the base ones
+			;on the first pass
+			
+			;msgbox(ztmpx "`n" ztmpy)
+			;ztmpdebugout := ztmpdebugout "`n" ztmpx "-" ztmpy
+			
+			;add the checks and clicks here
+			
+			zlock := PixelGetColor(ztmpx, ztmpy)
+			;white
+			;0xFFFFFF
+			
+			;if (zlock = "0xFFFFFF") {
+			
+			if not (zlock = "0xFFFFFF") {
+			
+				;not white
+				;click it
+				;kind of slow but mostly consistant
+				;zclickwin2(ztmpx, ztmpy, 70, 100, "7 Days To Die")
+				zclickwin2(ztmpx, ztmpy, 50, 100, "7 Days To Die")
+			
+			}
+			
+			;ztmpdebugout := ztmpdebugout "`n" ztmpx "-" ztmpy "`n" zlock "`n" ztmploopcol "`n" ztmplooprow
+			
+			;sleep 50
+			sleep 25
+			
+			ztmploopcol := ztmploopcol + 1
+		} ; end columns
+		ztmpx := zbasex
+		ztmploopcol := 0
+		ztmplooprow := ztmplooprow + 1
+	} ; end rows
+	
+	;A_Clipboard := ztmpdebugout
+	
+	;have to move the cursor
+	;the tooltip fucks up the click
+	;mouse cursor - x - 394 - y - 83
+	;sleep 250
+	;zclickwin2(394, 83, 100, 100, "7 Days To Die")
+	sleep 250
+	z7daystodievehiclelockmodeoff()
+	;sleep 250
+	;zclickwin2(394, 83, 100, 100, "7 Days To Die")
+
+	;suspend 1
+	
+return
+}
+
+
 z7daystodielocktoptworowsvehicle2x10()
 {
 	;2026-12-28-01-11-58-AM
@@ -10449,7 +10608,6 @@ z7daystodielocktopthreerowsvehicle3x10()
 			
 			}
 			
-			
 			sleep 50
 			
 			ztmploopcol := ztmploopcol + 1
@@ -10478,6 +10636,151 @@ z7daystodieclearalllocksvehicle4x10()
 sleep 250
 z7daystodielocktoptworowsvehicle2x10()
 ;msgbox("z7daystodielocktoptworowsvehicle2x10")
+return
+}
+
+;2027-01-02-00-52-37-AM
+;adding a version that checks the middleish pixel of the square
+;then locks that square if it isnt locked
+;going to have to add rows for the 4x4
+
+z7daystodielockonlyslotswithitemsvehicle10x10()
+{
+	;this doesnt need a clear
+	;works with truck 10x10 slots
+	;it will only lock a slot if it has an item
+	
+	;i could make a thing that checks how many slots
+	;but ill do that later
+	
+	;i could also scan everything to an array before clicking anything
+	
+	;would be faster
+	
+	;maybe later
+	
+	;easiest way to do this
+	;is to set the ui opacity to 100%
+	;then its all one color
+	;if it isnt that color
+	;then it is considered to contain
+	;an item
+	
+	;using as a base:
+	;z7daystodielocktopthreerowsvehicle3x10
+	ztype := z7daystodieinventorytypeopencheck()
+	
+	;2 - vehicle
+	if not (ztype = 2) {
+		;vehicle inventory not open
+		return
+	}
+	
+	;turn on lock mode
+	z7daystodievehiclelockmodeon()
+	;sleep 250
+	
+	;lock location
+	zoffset := 78
+	zbasex := 296
+	zbasey := 138
+	
+		
+	;centerish location
+	;zbasexc := 280
+	;zbaseyc := 157
+		
+	ztmpx := ""
+	ztmpy := ""
+	
+	ztmplooprow := 0
+	ztmploopcol := 0
+	
+	send "{shift up}"
+	send "{ctrl up}"
+	send "{alt up}"
+	
+	;debug
+	;ztmpdb := ""
+		
+	;loop - rows
+	loop 10 {
+	;loop 4 {
+	;loop 3 {
+	;loop 2 {
+		ztmpy := zbasey + (zoffset * ztmplooprow)
+		;loop - columns
+		loop 10 {
+			ztmpx := zbasex + (zoffset * ztmploopcol)
+						
+			;white
+			;0xFFFFFF
+			;default base ui background color
+			;0x606060
+			
+			zlock := PixelGetColor(ztmpx, ztmpy)
+			
+			zcentertmpx := integer(ztmpx - 9)
+			zcentertmpy := integer(ztmpy + 22)
+						
+			zcenter := PixelGetColor(zcentertmpx, zcentertmpy)
+			
+			;msgbox(zcenter)
+			;msgbox(zcentertmpx " - " zcentertmpy)
+			;odd chance that that pixel on an item
+			;is actually that color
+			
+			;if the center is not gray
+			;check the lock
+			
+			;ztmpdb := ztmpdb "`n"
+			;ztmpdb := ztmpdb "`nztmplooprow - " ztmplooprow
+			;ztmpdb := ztmpdb "`nztmploopcol - " ztmploopcol
+			;ztmpdb := ztmpdb "`nzlock - " zlock
+			;ztmpdb := ztmpdb "`nzcenter - " zcenter
+			;ztmpdb := ztmpdb "`nztmpx - " ztmpx
+			;ztmpdb := ztmpdb "`nzcentertmpx - " zcentertmpx
+			;ztmpdb := ztmpdb "`nztmpy - " ztmpy
+			;ztmpdb := ztmpdb "`nzcentertmpy - " zcentertmpy
+			;ztmpdb := ztmpdb "`n---"
+			
+			if not (zcenter = "0x606060") {
+				;item
+				;not gray assume it has an item
+				if (zlock = "0xFFFFFF") {
+					;lock is white
+					;means not locked
+					;so click it
+					zclickwin2(ztmpx, ztmpy, 50, 100, "7 Days To Die")
+				}	
+			}
+			else if (zcenter = "0x606060") {
+				;gray
+				;no item
+				;if it doesnt have an item i dont want it locked
+				if not (zlock = "0xFFFFFF") {
+					;lock is not white
+					zclickwin2(ztmpx, ztmpy, 50, 100, "7 Days To Die")
+				}
+			}
+			;this worked
+			;sleep 50
+			;trying faster
+			sleep 25
+			
+			ztmploopcol := ztmploopcol + 1
+		} ; end columns
+		ztmpx := zbasex
+		ztmploopcol := 0
+		ztmplooprow := ztmplooprow + 1
+	} ; end rows
+	
+	sleep 250
+	z7daystodievehiclelockmodeoff()
+	
+	;debug
+	;A_Clipboard := ztmpdb
+	
 return
 }
 
@@ -11588,8 +11891,14 @@ return
 
 $^!l::
 {
-z7daystodielocktoptworowsvehicle2x10()
+;z7daystodielocktoptworowsvehicle2x10()
 ;z7daystodielocktopthreerowsvehicle3x10()
+;2027-01-02-02-27-16-AM
+;this does 10x10
+;auto determines if it has an item
+;and locks it if it does
+;and unlocks it if it doesnt
+z7daystodielockonlyslotswithitemsvehicle10x10()
 return
 }
 
@@ -11612,7 +11921,15 @@ $^l::
 ;z7daystodievehiclelockmodeon()
 ;ztest := z7daystodieinventorytypeopencheck()
 ;msgbox(ztest)
-z7daystodieclearalllocksvehicle4x10()
+
+;2027-01-02-02-27-54-AM
+;last one used
+;dont really need it with the newest version
+;z7daystodieclearalllocksvehicle4x10()
+
+;new version is for 10x10
+z7daystodieclearalllocksvehicle10x10()
+
 ;suspend 1
 ;sleep 200
 ;z7daystodielocktoptworowsvehicle2x10()
@@ -11631,7 +11948,10 @@ return
 $!l::
 {
 ;z7daystodieclearallthenlocktop2rowsvehicle2x10()
-z7daystodielocktopthreerowsvehicle3x10()
+;z7daystodielocktopthreerowsvehicle3x10()
+;2027-01-02-01-27-42-AM
+;trying new "lock only if it has an item"
+z7daystodielockonlyslotswithitemsvehicle10x10()
 ;suspend 1
 return
 }
@@ -11655,7 +11975,7 @@ $^m::
 ;2026-12-28-18-09-56-PM
 ;zgetmousepos2()
 
-;zgetmousepos7days()
+zgetmousepos7days()
 
 ;ztestmacroclickpaintdrawdot()
 
@@ -11933,8 +12253,8 @@ return
 ;10-18-2025-making this add the time and date to the clipboard
 
 ;control shit T
-$^+t::
 ;date and time to clipboard
+$^+t::
 {
 zdatetimetoclipboard()
 ;not putting the suspend in the function
